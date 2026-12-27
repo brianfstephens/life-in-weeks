@@ -1,0 +1,608 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Life in Weeks//Sample//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Life in Weeks (sample)
+BEGIN:VEVENT
+UID:sample-000@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:19900315
+DTEND;VALUE=DATE:20080221
+SUMMARY:Kowhai Street family home
+LOCATION:Hamilton\, New Zealand
+DESCRIPTION:#address\nGrew up here.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-001@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:19900315
+DTEND;VALUE=DATE:19900316
+SUMMARY:Born
+LOCATION:Hamilton\, New Zealand
+DESCRIPTION:#birth
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-002@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:19950201
+DTEND;VALUE=DATE:20021213
+SUMMARY:Primary School
+LOCATION:Hamilton\, New Zealand
+DESCRIPTION:#primary_school
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-003@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20030203
+DTEND;VALUE=DATE:20071201
+SUMMARY:High School
+LOCATION:Hamilton\, New Zealand
+DESCRIPTION:#high_school
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-004@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20080225
+DTEND;VALUE=DATE:20081206
+SUMMARY:Rutherford Hall
+LOCATION:Christchurch\, New Zealand
+DESCRIPTION:#address\nMoved to Christchurch for university.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-005@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20080225
+DTEND;VALUE=DATE:20111105
+SUMMARY:University
+LOCATION:Christchurch\, New Zealand
+DESCRIPTION:#university\nEngineering degree.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-006@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20080809
+DTEND;VALUE=DATE:20080810
+SUMMARY:Lowtide
+LOCATION:The Gloaming\, Christchurch\, New Zealand
+DESCRIPTION:#concert\nSetlist to be determined.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-007@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20090216
+DTEND;VALUE=DATE:20111201
+SUMMARY:Rata Street Flat
+LOCATION:Christchurch\, New Zealand
+DESCRIPTION:#address\nFirst flat.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-008@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20100130
+DTEND;VALUE=DATE:20100131
+SUMMARY:Summer Sounds Festival
+LOCATION:Hagley Park\, Christchurch\, New Zealand
+DESCRIPTION:#concert\nFestival. Setlist to be determined (acts seen not ye
+ t confirmed).
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-009@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20110521
+DTEND;VALUE=DATE:20110522
+SUMMARY:The Paper Lanterns
+LOCATION:Town Hall\, Dunedin\, New Zealand
+DESCRIPTION:#concert\nThe Paper Lanterns\n1. Midnight Ferry\n2. Paper Skie
+ s\n3. Slow Burn Summer\n4. Harbour Lights\n5. Wake Me at the Weir\n6. Card
+ board Moon\n7. Tin Roof Rain\n8. Never the Same River\nEncore:\n9. Last Tr
+ ain Home
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-010@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20111210
+DTEND;VALUE=DATE:20111211
+SUMMARY:Graduation day
+LOCATION:Christchurch\, New Zealand
+DESCRIPTION:#milestone\nGraduated with a degree in engineering.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-011@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20120201
+DTEND;VALUE=DATE:20150601
+SUMMARY:Tui Terrace Flat
+LOCATION:Wellington\, New Zealand
+DESCRIPTION:#address\nMoved to Wellington for the first job.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-012@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20120206
+DTEND;VALUE=DATE:20180630
+SUMMARY:Harbour Engineering
+LOCATION:Wellington\, New Zealand
+DESCRIPTION:#work\nFirst job after university.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-013@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20120915
+DTEND;VALUE=DATE:20120916
+SUMMARY:Hollow Pines
+LOCATION:The Rialto\, Wellington\, New Zealand
+DESCRIPTION:#concert\nSetlist to be determined.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-014@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20130411
+DTEND;VALUE=DATE:20130416
+SUMMARY:Queenstown: Jamie and Priya's wedding
+LOCATION:Queenstown\, New Zealand
+DESCRIPTION:#trip\nDrove down for Jamie and Priya's wedding on 13 April.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-015@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20130413
+DTEND;VALUE=DATE:20130414
+SUMMARY:Jamie and Priya's wedding
+LOCATION:Queenstown\, New Zealand
+DESCRIPTION:#wedding
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-016@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20131102
+DTEND;VALUE=DATE:20131103
+SUMMARY:Moth & Flame
+LOCATION:Opera House\, Wellington\, New Zealand
+DESCRIPTION:#concert\nKettle Drum (support): setlist to be determined\n\nM
+ oth & Flame\n1. Ember Season\n2. Moth to a Candle\n3. Paper Wings\n4. Ashe
+ s in the Wind\n5. Burn Slow\n6. Phoenix Road\nEncore:\n7. Flame Out
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-017@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20140208
+DTEND;VALUE=DATE:20140209
+SUMMARY:Echo Valley
+LOCATION:Waitangi Park\, Wellington\, New Zealand
+DESCRIPTION:#concert\nFestival. Setlist to be determined (acts seen not ye
+ t confirmed).
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-018@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20140620
+DTEND;VALUE=DATE:20140723
+SUMMARY:Europe: Italy and Portugal
+LOCATION:Italy and Portugal
+DESCRIPTION:#trip\n20 Jun: Wellington to Rome via Singapore (landed 21 Jun
+ ).\n21-24 Jun: Rome.\n25-28 Jun: Florence and Cinque Terre by train.\n29 J
+ un-3 Jul: Venice\, then the sleeper train to Vienna.\n4-10 Jul: Lisbon and
+  Sintra.\n11-19 Jul: Porto and the Douro Valley.\n20 Jul: Porto to Welling
+ ton via Dubai. Home on 22 Jul.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-019@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20150418
+DTEND;VALUE=DATE:20150419
+SUMMARY:Neon Harbour
+LOCATION:Michael Fowler Centre\, Wellington\, New Zealand
+DESCRIPTION:#concert\nNeon Harbour\n1. Static Heart\n2. Concrete Garden\n3
+ . Night Bus\n4. Velvet Hour\n5. Glass Houses\n6. Overdrive\n7. Pale Fire\n
+ Encore:\n8. Closer to Zero
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-020@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20150601
+DTEND;VALUE=DATE:20270101
+SUMMARY:Karaka Lane (first home)
+LOCATION:Wellington\, New Zealand
+DESCRIPTION:#address\nBought our first home.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-021@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20151031
+DTEND;VALUE=DATE:20151101
+SUMMARY:Rugby World Cup final party
+LOCATION:Our flat
+DESCRIPTION:#event\nWatched the final with the whole flat.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-022@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20160701
+DTEND;VALUE=DATE:20160725
+SUMMARY:Canada trip
+LOCATION:Vancouver and Whistler\, Canada
+DESCRIPTION:#trip\nStayed in Vancouver\, road trip to Whistler and back th
+ rough the Sea to Sky highway.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-023@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20161112
+DTEND;VALUE=DATE:20161113
+SUMMARY:Sunday Drivers
+LOCATION:Meow\, Wellington\, New Zealand
+DESCRIPTION:#concert\nSetlist to be determined.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-024@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20170218
+DTEND;VALUE=DATE:20170219
+SUMMARY:Our wedding
+LOCATION:Nelson\, New Zealand
+DESCRIPTION:#wedding\nOur wedding day.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-025@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20170220
+DTEND;VALUE=DATE:20170304
+SUMMARY:Honeymoon: Fiji
+LOCATION:Fiji
+DESCRIPTION:#trip\nBeach\, snorkelling and far too many cocktails.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-026@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20171007
+DTEND;VALUE=DATE:20171008
+SUMMARY:The Paper Lanterns
+LOCATION:Town Hall\, Wellington\, New Zealand
+DESCRIPTION:#concert\nPlaylist: https://open.spotify.com/playlist/37i9dQZF
+ 1DXcBWIGoYBM5M\n\nThe Paper Lanterns (anniversary tour)\n1. Paper Skies\n2
+ . Midnight Ferry\n3. Harbour Lights\n4. Tin Roof Rain\n5. Slow Burn Summer
+ \n6. Cardboard Moon\n7. Wake Me at the Weir\nEncore:\n8. Last Train Home\n
+ 9. Never the Same River
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-027@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20180102
+DTEND;VALUE=DATE:20180115
+SUMMARY:South Island road trip
+LOCATION:South Island\, New Zealand
+DESCRIPTION:#trip\nNelson\, Abel Tasman\, the West Coast and home over Art
+ hurs Pass.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-028@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20180317
+DTEND;VALUE=DATE:20180318
+SUMMARY:Bluebird Parade
+LOCATION:San Fran\, Wellington\, New Zealand
+DESCRIPTION:#concert\nSetlist to be determined.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-029@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20180716
+DTEND;VALUE=DATE:20240330
+SUMMARY:Brightside Studio
+LOCATION:Wellington\, New Zealand
+DESCRIPTION:#work
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-030@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20181028
+DTEND;VALUE=DATE:20181029
+SUMMARY:First marathon
+LOCATION:Christchurch\, New Zealand
+DESCRIPTION:#milestone\nFinished in 4:12.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-031@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20190517
+DTEND;VALUE=DATE:20190521
+SUMMARY:Wellington trip: Neon Harbour
+LOCATION:Wellington\, New Zealand
+DESCRIPTION:#trip\nTrip to Wellington for the Neon Harbour concert on 18 M
+ ay.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-032@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20190518
+DTEND;VALUE=DATE:20190519
+SUMMARY:Neon Harbour
+LOCATION:TSB Arena\, Wellington\, New Zealand
+DESCRIPTION:#concert\nPlaylist: https://open.spotify.com/playlist/37i9dQZF
+ 1DX4JAvHpjipBk\nPhotos: https://photos.google.com/share/EXAMPLE-album-link
+ \n\nNeon Harbour (Glass Houses tour)\n1. Night Bus\n2. Static Heart\n3. Ov
+ erdrive\n4. Glass Houses\n5. Concrete Garden\n6. Pale Fire\n7. Velvet Hour
+ \nEncore:\n8. Closer to Zero\n9. Neon Harbour
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-033@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20190902
+DTEND;VALUE=DATE:20190903
+SUMMARY:Mia born
+DESCRIPTION:#birth
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-034@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20191104
+DTEND;VALUE=DATE:20191109
+SUMMARY:Auckland: work conference
+LOCATION:Auckland\, New Zealand
+DESCRIPTION:#trip\nWork trip to the Digital Summit conference.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-035@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20191207
+DTEND;VALUE=DATE:20191208
+SUMMARY:Marlowe Quartet
+LOCATION:Town Hall\, Wellington\, New Zealand
+DESCRIPTION:#concert\nThree string quartets. Programme not recorded.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-036@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20200222
+DTEND;VALUE=DATE:20200223
+SUMMARY:Static Bloom
+LOCATION:Pukeahu National War Memorial Park\, Wellington\, New Zealand
+DESCRIPTION:#concert\nFestival. Setlist to be determined (acts seen not ye
+ t confirmed).
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-037@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20210114
+DTEND;VALUE=DATE:20210119
+SUMMARY:Wanaka: Tom and Beth's wedding
+LOCATION:Wanaka\, New Zealand
+DESCRIPTION:#trip\nTrip to Wanaka for Tom and Beth's wedding on 16 January
+ .
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-038@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20210116
+DTEND;VALUE=DATE:20210117
+SUMMARY:Tom and Beth's wedding
+LOCATION:Wanaka\, New Zealand
+DESCRIPTION:#wedding
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-039@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20210227
+DTEND;VALUE=DATE:20210228
+SUMMARY:Echo Valley
+LOCATION:Opera House\, Wellington\, New Zealand
+DESCRIPTION:#concert\nSetlist to be determined.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-040@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20210320
+DTEND;VALUE=DATE:20210325
+SUMMARY:Routeburn Track Great Walk
+LOCATION:Routeburn Track\, Fiordland\, New Zealand
+DESCRIPTION:#trip\nWalked the Routeburn Track with friends.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-041@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20220312
+DTEND;VALUE=DATE:20220313
+SUMMARY:Salt Road
+LOCATION:The Hunter Lounge\, Wellington\, New Zealand
+DESCRIPTION:#concert\nSalt Road\n1. Tailwind\n2. Salt and Pepper Sky\n3. D
+ ust Devils\n4. Cattle Grid\n5. Long Way Round\n6. Highway Hymn\nEncore:\n7
+ . Old Dog Blues\n8. Home by Dawn
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-042@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20220421
+DTEND;VALUE=DATE:20220422
+SUMMARY:Noah born
+DESCRIPTION:#birth
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-043@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20221126
+DTEND;VALUE=DATE:20221127
+SUMMARY:Lowtide
+LOCATION:Meow\, Wellington\, New Zealand
+DESCRIPTION:#concert\nSetlist to be determined.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-044@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20221223
+DTEND;VALUE=DATE:20230103
+SUMMARY:Christmas at Lake Tekapo 2022-23
+LOCATION:Lake Tekapo\, New Zealand
+DESCRIPTION:#trip\nChristmas and New Year at the lake. Dates are when we a
+ ctually travelled.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-045@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20230218
+DTEND;VALUE=DATE:20230219
+SUMMARY:Moth & Flame
+LOCATION:Opera House\, Wellington\, New Zealand
+DESCRIPTION:#concert\nMoth & Flame\n1. Paper Wings\n2. Ember Season\n3. Bu
+ rn Slow\n4. Moth to a Candle\n5. Ashes in the Wind\nEncore:\n6. Phoenix Ro
+ ad\n7. Flame Out
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-046@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20230812
+DTEND;VALUE=DATE:20230813
+SUMMARY:Gran's 90th birthday
+LOCATION:Hamilton\, New Zealand
+DESCRIPTION:#milestone\nFour generations in one room.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-047@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20231014
+DTEND;VALUE=DATE:20231015
+SUMMARY:Kettle Drum
+LOCATION:San Fran\, Wellington\, New Zealand
+DESCRIPTION:#concert\nSetlist to be determined.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-048@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20231222
+DTEND;VALUE=DATE:20240104
+SUMMARY:Christmas at Lake Tekapo 2023-24
+LOCATION:Lake Tekapo\, New Zealand
+DESCRIPTION:#trip\nChristmas and New Year at the lake. Dates are when we a
+ ctually travelled.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-049@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20240101
+DTEND;VALUE=DATE:20240102
+SUMMARY:Harbour fireworks
+LOCATION:Wellington waterfront\, New Zealand
+DESCRIPTION:#event\nNew Year fireworks from the waterfront.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-050@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20240224
+DTEND;VALUE=DATE:20240225
+SUMMARY:Hollow Pines
+LOCATION:Town Hall\, Wellington\, New Zealand
+DESCRIPTION:#concert\nHollow Pines\n1. Pinecone Parade\n2. Hollow\n3. Sawd
+ ust\n4. Northern Lights Motel\n5. Campfire Radio\nEncore:\n6. Evergreen Bl
+ ues
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-051@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20240415
+DTEND;VALUE=DATE:20270401
+SUMMARY:Northwind Labs
+LOCATION:Wellington\, New Zealand
+DESCRIPTION:#work\nCurrent job.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-052@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20241018
+DTEND;VALUE=DATE:20241022
+SUMMARY:Sydney trip: Velvet Static
+LOCATION:Sydney\, Australia
+DESCRIPTION:#trip\nTrip to Sydney for the Velvet Static concert on 19 Octo
+ ber.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-053@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20241019
+DTEND;VALUE=DATE:20241020
+SUMMARY:Velvet Static
+LOCATION:Qudos Hall\, Sydney\, Australia
+DESCRIPTION:#concert\nPlaylist: https://open.spotify.com/playlist/37i9dQZF
+ 1DXcBWIGoYBM5M\n\nVelvet Static\n1. Signal Fade\n2. Ghost Frequency\n3. Ho
+ ney Wire\n4. Tidal\n5. Slow Motion Riot\n6. Afterglow\n7. Satellite Girl\n
+ Encore:\n8. Hum
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-054@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20241222
+DTEND;VALUE=DATE:20250105
+SUMMARY:Christmas at Lake Tekapo 2024-25
+LOCATION:Lake Tekapo\, New Zealand
+DESCRIPTION:#trip\nChristmas and New Year at the lake. Dates are when we a
+ ctually travelled.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-055@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20250214
+DTEND;VALUE=DATE:20250215
+SUMMARY:Sunday Drivers
+LOCATION:Meow\, Wellington\, New Zealand
+DESCRIPTION:#concert\nSetlist to be determined.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-056@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20250404
+DTEND;VALUE=DATE:20250420
+SUMMARY:Japan: Tokyo and Kyoto
+LOCATION:Tokyo and Kyoto\, Japan
+DESCRIPTION:#trip\n4 Apr: Wellington to Tokyo.\n5-10 Apr: Tokyo (Shibuya\,
+  Asakusa\, day trip to Nikko).\n12 Apr: a gig in Tokyo\, see the event bel
+ ow.\n13-18 Apr: Kyoto and Nara.\n19 Apr: home.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-057@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20250412
+DTEND;VALUE=DATE:20250413
+SUMMARY:DJ Cobalt
+LOCATION:Club Meridian\, Tokyo\, Japan
+DESCRIPTION:#concert\nDJ set. No setlist found.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-058@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20250927
+DTEND;VALUE=DATE:20250928
+SUMMARY:The Paper Lanterns
+LOCATION:Michael Fowler Centre\, Wellington\, New Zealand
+DESCRIPTION:#concert\nThe Paper Lanterns\n1. Wake Me at the Weir\n2. Midni
+ ght Ferry\n3. Cardboard Moon\n4. Harbour Lights\n5. Paper Skies\n6. Tin Ro
+ of Rain\nEncore:\n7. Last Train Home
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-059@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260221
+DTEND;VALUE=DATE:20260222
+SUMMARY:Neon Harbour
+LOCATION:Waitangi Park\, Wellington\, New Zealand
+DESCRIPTION:#concert\nFestival headliner. Setlist to be determined.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-060@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260613
+DTEND;VALUE=DATE:20260614
+SUMMARY:Velvet Static
+LOCATION:TSB Arena\, Wellington\, New Zealand
+DESCRIPTION:#concert\nVelvet Static\n1. Ghost Frequency\n2. Signal Fade\n3
+ . Tidal\n4. Honey Wire\n5. Afterglow\nEncore:\n6. Slow Motion Riot\n7. Hum
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-061@life-in-weeks
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:Echo Valley
+LOCATION:Opera House\, Wellington\, New Zealand
+DESCRIPTION:#concert\nEcho Valley\n1. Valley Floor\n2. Mountain Radio\n3. 
+ Cold Creek\n4. Hello Elevation\n5. The Ridge\n6. Snowline\nEncore:\n7. Ech
+ oes
+END:VEVENT
+END:VCALENDAR

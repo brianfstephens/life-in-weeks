@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="A personal Life in Weeks timeline: every week of a life as a square, with gigs, trips, moves and milestones." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1120'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='%23ffd166'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5' fill='%230ea5e9'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5' fill='%23ec4899'/%3E%3Crect x='18' y='18' width='8' height='8' rx='1.5' fill='%231f2547'/%3E%3C/svg%3E" />
+<title>Life in weeks</title>
+<style>
+  :root {
+    --bg: #0e1120; --bg2: #151932; --ink: #e8e9f3; --muted: #8d92ad; --line: #262b47;
+    --past: #1f2547; --future: #141830; --paper: #f2f4f7; --paperink: #1b1d2a; --accent: #ffd166;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Helvetica Neue", Arial, sans-serif; }
+  a { color: inherit; }
+  h1 { margin: 0; font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+  #stats { margin: 6px 0 16px; font-size: 14px; color: var(--muted); }
+  #stats b { color: var(--ink); font-weight: 700; }
+
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 24px; padding: 22px; align-items: start; }
+  .main { min-width: 0; }
+  .panel { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; padding-right: 2px; }
+  @media (max-width: 980px) { .app { grid-template-columns: 1fr; padding: 14px; } .panel { position: static; max-height: none; } }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .toggle button { border: 0; background: var(--bg2); color: var(--ink); padding: 8px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+  .toggle button + button { border-left: 1px solid var(--line); }
+  .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
+  .btn, .toolbar select, .toolbar input[type="search"], .tools input[type="date"] {
+    font: inherit; font-size: 13px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg2); color: var(--ink);
+  }
+  .btn { cursor: pointer; display: inline-block; }
+  .btn:hover { background: #1e2342; }
+  .toolbar input[type="search"] { width: 250px; max-width: 100%; }
+  #zoomControls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 11px 4px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg2); cursor: pointer; user-select: none; }
+  .chip .sw { width: 10px; height: 10px; border-radius: 2px; }
+  .chip .count { color: var(--muted); font-size: 12px; }
+  .chip.off { opacity: .45; }
+  #status { margin: 4px 0 12px; font-size: 13px; color: var(--muted); min-height: 18px; }
+
+  .tools { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .tools summary { cursor: pointer; width: max-content; }
+  .tools .box { margin-top: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg2); max-width: 640px; line-height: 1.5; }
+  .tools .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0; }
+  .tools label { color: var(--ink); }
+
+  /* ---------- Whole-life grid ---------- */
+  .gridwrap { overflow-x: auto; padding: 4px 4px 10px; }
+  .life { --cw: 14px; --ch: 14px; display: grid; grid-template-columns: 78px repeat(52, var(--cw)); gap: 2px; align-items: center; width: max-content; }
+  .yearLabel { border: 0; background: none; font: inherit; font-size: 11px; color: var(--muted); text-align: right; padding: 0 6px 0 0; white-space: nowrap; cursor: pointer; height: var(--ch); line-height: var(--ch); }
+  .yearLabel.five { color: var(--ink); font-weight: 700; }
+  .yearLabel:hover { text-decoration: underline; }
+
+  /* ---------- Zoom ---------- */
+  .zoom { display: flex; flex-direction: column; gap: 22px; width: max-content; }
+  .yearblock h3 { margin: 0 0 6px; font-size: 20px; }
+  .yearblock h3 span { font-size: 13px; font-weight: normal; color: var(--muted); margin-left: 8px; }
+  .qgrid { --cw: 50px; --ch: 58px; display: grid; grid-template-columns: 70px repeat(13, var(--cw)); gap: 3px; align-items: center; }
+  .qlabel { font-size: 12px; color: var(--muted); text-align: right; padding-right: 6px; }
+
+  .week { --bg: var(--future); width: var(--cw); height: var(--ch); background: var(--bg); border-radius: 2px; overflow: hidden; position: relative; display: flex; flex-direction: column; cursor: pointer; }
+  .week.past { --bg: var(--past); }
+  .week.prebirth { opacity: .25; }
+  .week.lit { box-shadow: 0 0 7px 0 var(--glow); }
+  .week.today { outline: 2px dashed #fff; outline-offset: 1px; z-index: 1; }
+  .week.dim { opacity: .2; }
+  .week.focus { outline: 2px dotted var(--accent); outline-offset: 1px; z-index: 2; }
+  .week.sel { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 3; }
+  .wd { font-size: 9px; line-height: 12px; height: 12px; padding: 0 3px; color: #7f86a8; white-space: nowrap; overflow: hidden; }
+  .lanes { flex: 1; min-height: 0; display: grid; }
+  .lane { display: flex; min-height: 0; min-width: 0; overflow: hidden; }
+  .seg { flex: 1; min-width: 0; overflow: hidden; }
+  .qgrid .lane.mid { flex-direction: column; }
+  .qgrid .seg.mid { padding: 2px 3px; font-size: 9px; line-height: 10px; color: #10131f; font-weight: 700; overflow: hidden; }
+  .qgrid .seg.mid span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+
+.life .seg.address { clip-path: polygon(50% 0, 100% 42%, 100% 100%, 0 100%, 0 42%); }
+  .life .seg.life { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .life .seg.trip { clip-path: circle(50% at 50% 50%); }
+  .life .seg.start { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .life .seg.end { clip-path: inset(18% round 2px); }
+  .spotify.photos { background: #fff; color: #1b1d2a; border: 2px solid #1b1d2a; padding: 6px 12px; }
+  .spotify.photos:hover { background: #e9ecf3; }
+  #legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  #legend .item { display: inline-flex; align-items: center; gap: 6px; }
+  #legend .sw { width: 12px; height: 12px; background: #ffd166; display: inline-block; }
+  #legend .sw.address { background: #8d92ad; clip-path: polygon(50% 0, 100% 42%, 100% 100%, 0 100%, 0 42%); }
+  #legend .sw.life { background: #ec4899; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  #legend .sw.trip { background: #0ea5e9; border-radius: 50%; }
+  #legend .sw.stage { background: #2a9d8f; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  #legend .sw.stageend { background: #2a9d8f; clip-path: inset(18% round 2px); }
+  .sheet .stay { font-size: 13px; color: #4b5068; margin-top: 2px; }
+
+  /* ---------- Gig list ---------- */
+  .list { max-width: 760px; }
+  .list h3 { margin: 22px 0 4px; font-size: 22px; display: flex; align-items: baseline; gap: 10px; }
+  .list h3 span { font-size: 13px; color: var(--muted); font-weight: normal; }
+  .list ul { list-style: none; margin: 0; padding: 0; }
+  .list button { display: grid; grid-template-columns: 14px 56px 1fr auto; gap: 10px; align-items: baseline; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 15px; padding: 9px 4px; cursor: pointer; }
+  .list button:hover { background: var(--bg2); }
+  .list button.sel { background: #1d2242; }
+  .list .dot { width: 10px; height: 10px; border-radius: 2px; position: relative; top: 1px; }
+  .list .when { color: var(--muted); font-size: 13px; }
+  .list .venue { display: block; color: var(--muted); font-size: 12px; }
+  .list .tag { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .list .tag.play { color: #1ed760; }
+
+  #legend { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .note { color: var(--muted); font-size: 12px; margin-top: 10px; max-width: 700px; line-height: 1.5; }
+
+  /* ---------- Setlist sheet (details panel) ---------- */
+  .panel h2 { margin: 0 0 4px; font-size: 20px; }
+  .panel .lead { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0 0 12px; }
+  .headrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .headrow .kicker { color: var(--muted); font-size: 13px; }
+  .headrow .big { font-size: 18px; font-weight: 700; margin: 2px 0; }
+  .close { border: 1px solid var(--line); background: var(--bg2); color: var(--ink); border-radius: 8px; padding: 5px 11px; font: inherit; font-size: 12px; cursor: pointer; }
+  .sheet { background: var(--paper); color: var(--paperink); border-radius: 3px; padding: 16px 16px 14px; margin: 0 0 16px; border-top: 8px solid var(--accent); box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+  .sheet h3 { margin: 0 0 2px; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em; }
+  .sheet .when { font-size: 13px; color: #4b5068; }
+  .sheet .where { font-size: 13px; margin-top: 3px; }
+  .sheet .where a { color: #1d4ed8; }
+  .spotify { display: inline-block; margin: 12px 8px 0 0; padding: 8px 14px; border-radius: 999px; background: #1ed760; color: #06210f; text-decoration: none; font-size: 13px; font-weight: 800; }
+  .spotify:hover { background: #17b850; }
+  .playbtn { margin-top: 12px; border: 1px solid #1b1d2a; background: transparent; color: var(--paperink); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .embed { margin-top: 12px; border: 0; width: 100%; height: 352px; border-radius: 12px; background: #000; }
+  .setlist { margin-top: 14px; border-top: 1px dashed #9aa0b8; padding-top: 10px; font-family: "Courier New", Courier, monospace; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+  .setlist a { color: #1d4ed8; }
+  .setlist .artist { font-weight: 700; margin-top: 10px; text-transform: none; }
+  .setlist .artist:first-child { margin-top: 0; }
+  .setlist .song { padding-left: 2.2ch; text-indent: -2.2ch; }
+  .setlist .enc { margin-top: 4px; font-style: italic; color: #4b5068; }
+  .setlist .gap { height: 6px; }
+  .sheet .moves { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+  .sheet .moves button { border: 1px solid #b6bbcf; background: #fff; color: var(--paperink); border-radius: 6px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .sheet .moves button:hover { background: #e9ecf3; }
+  .sheet .moves button:disabled { opacity: .4; cursor: default; }
+  .welcome { background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 16px; line-height: 1.55; font-size: 14px; }
+  .welcome ol { padding-left: 20px; margin: 8px 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="main">
+    <h1 id="title">Life in weeks</h1>
+    <div id="stats"></div>
+
+    <div class="toolbar">
+      <div class="toggle" role="group" aria-label="View">
+        <button type="button" id="btnLife" aria-pressed="true">Life in weeks</button>
+        <button type="button" id="btnZoom" aria-pressed="false">Zoom in</button>
+        <button type="button" id="btnList" aria-pressed="false">Event list</button>
+      </div>
+      <div id="zoomControls" hidden>
+        <button type="button" class="btn" id="zoomPrev" aria-label="Earlier">&larr;</button>
+        <select id="zoomYear" aria-label="Start year"></select>
+        <select id="zoomSpan" aria-label="Years shown">
+          <option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="5">5 years</option>
+        </select>
+        <button type="button" class="btn" id="zoomNext" aria-label="Later">&rarr;</button>
+        <button type="button" class="btn" id="zoomToday">Today</button>
+      </div>
+      <input type="search" id="search" placeholder="Search events, bands, songs, places" aria-label="Search" />
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="Show categories" hidden></div>
+    <div id="status" role="status"></div>
+
+    <div class="gridwrap"><div id="grid"></div></div>
+    <div id="legend"></div>
+    <div class="note" id="howto">Each square is one week. A lit square is a gig, a circle is a trip, a house is a move, a diamond is a life event, an arrow is the start of school, study or work and a small square is its end. Click a square for details. The dashed outline is this week.</div>
+
+    <details class="tools" id="tools">
+      <summary>Use your own calendar</summary>
+      <div class="box">
+        <p style="margin:0">This page never contacts Google. Export your calendar (Google Calendar: Settings, then Import &amp; export, then Export), then load the <code>.ics</code> file here. Nothing leaves your browser.</p>
+        <p style="margin:8px 0 0">Mark gigs by putting <code>#concert</code> in the event title or description. Other tags: <code>#address</code>, <code>#primary_school</code>, <code>#high_school</code>, <code>#university</code>, <code>#work</code>, <code>#family</code>, <code>#wedding</code>, <code>#trip</code> (or <code>#holiday</code>, <code>#travel</code>), <code>#milestone</code>, <code>#event</code>, <code>#private</code> (never included). A photo album link in a description, such as <code>Photos: https://photos.app.goo.gl/...</code>, becomes a button.</p>
+        <div class="row">
+          <label class="btn">Load calendar file (.ics)<input type="file" id="fileInput" accept=".ics,text/calendar" hidden /></label>
+          <label>Birth date <input type="date" id="birthInput" /></label>
+        </div>
+        <div class="row" id="exportCats"></div>
+        <div class="row">
+          <label>When opened, show <select id="exportShow"><option value="all">everything in the file</option><option value="concert">gigs only</option></select></label>
+          <label><input type="checkbox" id="exportBirth" /> include birth date</label>
+          <label><input type="checkbox" id="exportAddr" /> include street addresses</label>
+        </div>
+        <div class="row"><button type="button" class="btn" id="btnExport">Download as a shareable page</button></div>
+        <p style="margin:0">Booking and order numbers are removed, and events tagged <code>#private</code> are never included. The category chips on the page only hide things from view; anything left ticked above is still in the file's data, so untick it there if it should not be shared. Read the descriptions before you post it.</p>
+      </div>
+    </details>
+  </div>
+
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+
+<script type="application/json" id="snapshot">{"title":"Life in weeks: sample diary","birth":"1990-03-15","show":["concert","trip","life","stage","address","other"],"events":[{"t":"Kowhai Street family home","s":"1990-03-15","e":"2008-02-20","l":"Hamilton, New Zealand","d":"Grew up here.","c":"address"},{"t":"Born","s":"1990-03-15","e":"1990-03-15","l":"Hamilton, New Zealand","d":"","c":"life","col":"#ec4899"},{"t":"Primary School","s":"1995-02-01","e":"2002-12-12","l":"Hamilton, New Zealand","d":"","c":"stage","col":"#3a6ff7"},{"t":"High School","s":"2003-02-03","e":"2007-11-30","l":"Hamilton, New Zealand","d":"","c":"stage","col":"#e63946"},{"t":"Rutherford Hall","s":"2008-02-25","e":"2008-12-05","l":"Christchurch, New Zealand","d":"Moved to Christchurch for university.","c":"address"},{"t":"University","s":"2008-02-25","e":"2011-11-04","l":"Christchurch, New Zealand","d":"Engineering degree.","c":"stage","col":"#2a9d8f"},{"t":"Lowtide","s":"2008-08-09","e":"2008-08-09","l":"The Gloaming, Christchurch, New Zealand","d":"Setlist to be determined.","c":"concert"},{"t":"Rata Street Flat","s":"2009-02-16","e":"2011-11-30","l":"Christchurch, New Zealand","d":"First flat.","c":"address"},{"t":"Summer Sounds Festival","s":"2010-01-30","e":"2010-01-30","l":"Hagley Park, Christchurch, New Zealand","d":"Festival. Setlist to be determined (acts seen not yet confirmed).","c":"concert"},{"t":"The Paper Lanterns","s":"2011-05-21","e":"2011-05-21","l":"Town Hall, Dunedin, New Zealand","d":"The Paper Lanterns\n1. Midnight Ferry\n2. Paper Skies\n3. Slow Burn Summer\n4. Harbour Lights\n5. Wake Me at the Weir\n6. Cardboard Moon\n7. Tin Roof Rain\n8. Never the Same River\nEncore:\n9. Last Train Home","c":"concert"},{"t":"Graduation day","s":"2011-12-10","e":"2011-12-10","l":"Christchurch, New Zealand","d":"Graduated with a degree in engineering.","c":"life","col":"#84cc16"},{"t":"Tui Terrace Flat","s":"2012-02-01","e":"2015-05-31","l":"Wellington, New Zealand","d":"Moved to Wellington for the first job.","c":"address"},{"t":"Harbour Engineering","s":"2012-02-06","e":"2018-06-29","l":"Wellington, New Zealand","d":"First job after university.","c":"stage","col":"#f4a261"},{"t":"Hollow Pines","s":"2012-09-15","e":"2012-09-15","l":"The Rialto, Wellington, New Zealand","d":"Setlist to be determined.","c":"concert"},{"t":"Queenstown: Jamie and Priya's wedding","s":"2013-04-11","e":"2013-04-15","l":"Queenstown, New Zealand","d":"Drove down for Jamie and Priya's wedding on 13 April.","c":"trip","col":"#0ea5e9"},{"t":"Jamie and Priya's wedding","s":"2013-04-13","e":"2013-04-13","l":"Queenstown, New Zealand","d":"","c":"life","col":"#d4a017"},{"t":"Moth & Flame","s":"2013-11-02","e":"2013-11-02","l":"Opera House, Wellington, New Zealand","d":"Kettle Drum (support): setlist to be determined\n\nMoth & Flame\n1. Ember Season\n2. Moth to a Candle\n3. Paper Wings\n4. Ashes in the Wind\n5. Burn Slow\n6. Phoenix Road\nEncore:\n7. Flame Out","c":"concert"},{"t":"Echo Valley","s":"2014-02-08","e":"2014-02-08","l":"Waitangi Park, Wellington, New Zealand","d":"Festival. Setlist to be determined (acts seen not yet confirmed).","c":"concert"},{"t":"Europe: Italy and Portugal","s":"2014-06-20","e":"2014-07-22","l":"Italy and Portugal","d":"20 Jun: Wellington to Rome via Singapore (landed 21 Jun).\n21-24 Jun: Rome.\n25-28 Jun: Florence and Cinque Terre by train.\n29 Jun-3 Jul: Venice, then the sleeper train to Vienna.\n4-10 Jul: Lisbon and Sintra.\n11-19 Jul: Porto and the Douro Valley.\n20 Jul: Porto to Wellington via Dubai. Home on 22 Jul.","c":"trip","col":"#0ea5e9"},{"t":"Neon Harbour","s":"2015-04-18","e":"2015-04-18","l":"Michael Fowler Centre, Wellington, New Zealand","d":"Neon Harbour\n1. Static Heart\n2. Concrete Garden\n3. Night Bus\n4. Velvet Hour\n5. Glass Houses\n6. Overdrive\n7. Pale Fire\nEncore:\n8. Closer to Zero","c":"concert"},{"t":"Karaka Lane (first home)","s":"2015-06-01","e":"2026-12-31","l":"Wellington, New Zealand","d":"Bought our first home.","c":"address"},{"t":"Rugby World Cup final party","s":"2015-10-31","e":"2015-10-31","l":"Our flat","d":"Watched the final with the whole flat.","c":"other"},{"t":"Canada trip","s":"2016-07-01","e":"2016-07-24","l":"Vancouver and Whistler, Canada","d":"Stayed in Vancouver, road trip to Whistler and back through the Sea to Sky highway.","c":"trip","col":"#0ea5e9"},{"t":"Sunday Drivers","s":"2016-11-12","e":"2016-11-12","l":"Meow, Wellington, New Zealand","d":"Setlist to be determined.","c":"concert"},{"t":"Our wedding","s":"2017-02-18","e":"2017-02-18","l":"Nelson, New Zealand","d":"Our wedding day.","c":"life","col":"#d4a017"},{"t":"Honeymoon: Fiji","s":"2017-02-20","e":"2017-03-03","l":"Fiji","d":"Beach, snorkelling and far too many cocktails.","c":"trip","col":"#0ea5e9"},{"t":"The Paper Lanterns","s":"2017-10-07","e":"2017-10-07","l":"Town Hall, Wellington, New Zealand","d":"Playlist: https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M\n\nThe Paper Lanterns (anniversary tour)\n1. Paper Skies\n2. Midnight Ferry\n3. Harbour Lights\n4. Tin Roof Rain\n5. Slow Burn Summer\n6. Cardboard Moon\n7. Wake Me at the Weir\nEncore:\n8. Last Train Home\n9. Never the Same River","c":"concert"},{"t":"South Island road trip","s":"2018-01-02","e":"2018-01-14","l":"South Island, New Zealand","d":"Nelson, Abel Tasman, the West Coast and home over Arthurs Pass.","c":"trip","col":"#0ea5e9"},{"t":"Bluebird Parade","s":"2018-03-17","e":"2018-03-17","l":"San Fran, Wellington, New Zealand","d":"Setlist to be determined.","c":"concert"},{"t":"Brightside Studio","s":"2018-07-16","e":"2024-03-29","l":"Wellington, New Zealand","d":"","c":"stage","col":"#f4a261"},{"t":"First marathon","s":"2018-10-28","e":"2018-10-28","l":"Christchurch, New Zealand","d":"Finished in 4:12.","c":"life","col":"#84cc16"},{"t":"Wellington trip: Neon Harbour","s":"2019-05-17","e":"2019-05-20","l":"Wellington, New Zealand","d":"Trip to Wellington for the Neon Harbour concert on 18 May.","c":"trip","col":"#0ea5e9"},{"t":"Neon Harbour","s":"2019-05-18","e":"2019-05-18","l":"TSB Arena, Wellington, New Zealand","d":"Playlist: https://open.spotify.com/playlist/37i9dQZF1DX4JAvHpjipBk\nPhotos: https://photos.google.com/share/EXAMPLE-album-link\n\nNeon Harbour (Glass Houses tour)\n1. Night Bus\n2. Static Heart\n3. Overdrive\n4. Glass Houses\n5. Concrete Garden\n6. Pale Fire\n7. Velvet Hour\nEncore:\n8. Closer to Zero\n9. Neon Harbour","c":"concert"},{"t":"Mia born","s":"2019-09-02","e":"2019-09-02","l":"","d":"","c":"life","col":"#ec4899"},{"t":"Auckland: work conference","s":"2019-11-04","e":"2019-11-08","l":"Auckland, New Zealand","d":"Work trip to the Digital Summit conference.","c":"trip","col":"#0ea5e9"},{"t":"Marlowe Quartet","s":"2019-12-07","e":"2019-12-07","l":"Town Hall, Wellington, New Zealand","d":"Three string quartets. Programme not recorded.","c":"concert"},{"t":"Static Bloom","s":"2020-02-22","e":"2020-02-22","l":"Pukeahu National War Memorial Park, Wellington, New Zealand","d":"Festival. Setlist to be determined (acts seen not yet confirmed).","c":"concert"},{"t":"Wanaka: Tom and Beth's wedding","s":"2021-01-14","e":"2021-01-18","l":"Wanaka, New Zealand","d":"Trip to Wanaka for Tom and Beth's wedding on 16 January.","c":"trip","col":"#0ea5e9"},{"t":"Tom and Beth's wedding","s":"2021-01-16","e":"2021-01-16","l":"Wanaka, New Zealand","d":"","c":"life","col":"#d4a017"},{"t":"Echo Valley","s":"2021-02-27","e":"2021-02-27","l":"Opera House, Wellington, New Zealand","d":"Setlist to be determined.","c":"concert"},{"t":"Routeburn Track Great Walk","s":"2021-03-20","e":"2021-03-24","l":"Routeburn Track, Fiordland, New Zealand","d":"Walked the Routeburn Track with friends.","c":"trip","col":"#0ea5e9"},{"t":"Salt Road","s":"2022-03-12","e":"2022-03-12","l":"The Hunter Lounge, Wellington, New Zealand","d":"Salt Road\n1. Tailwind\n2. Salt and Pepper Sky\n3. Dust Devils\n4. Cattle Grid\n5. Long Way Round\n6. Highway Hymn\nEncore:\n7. Old Dog Blues\n8. Home by Dawn","c":"concert"},{"t":"Noah born","s":"2022-04-21","e":"2022-04-21","l":"","d":"","c":"life","col":"#ec4899"},{"t":"Lowtide","s":"2022-11-26","e":"2022-11-26","l":"Meow, Wellington, New Zealand","d":"Setlist to be determined.","c":"concert"},{"t":"Christmas at Lake Tekapo 2022-23","s":"2022-12-23","e":"2023-01-02","l":"Lake Tekapo, New Zealand","d":"Christmas and New Year at the lake. Dates are when we actually travelled.","c":"trip","col":"#0ea5e9"},{"t":"Moth & Flame","s":"2023-02-18","e":"2023-02-18","l":"Opera House, Wellington, New Zealand","d":"Moth & Flame\n1. Paper Wings\n2. Ember Season\n3. Burn Slow\n4. Moth to a Candle\n5. Ashes in the Wind\nEncore:\n6. Phoenix Road\n7. Flame Out","c":"concert"},{"t":"Gran's 90th birthday","s":"2023-08-12","e":"2023-08-12","l":"Hamilton, New Zealand","d":"Four generations in one room.","c":"life","col":"#84cc16"},{"t":"Kettle Drum","s":"2023-10-14","e":"2023-10-14","l":"San Fran, Wellington, New Zealand","d":"Setlist to be determined.","c":"concert"},{"t":"Christmas at Lake Tekapo 2023-24","s":"2023-12-22","e":"2024-01-03","l":"Lake Tekapo, New Zealand","d":"Christmas and New Year at the lake. Dates are when we actually travelled.","c":"trip","col":"#0ea5e9"},{"t":"Harbour fireworks","s":"2024-01-01","e":"2024-01-01","l":"Wellington waterfront, New Zealand","d":"New Year fireworks from the waterfront.","c":"other"},{"t":"Hollow Pines","s":"2024-02-24","e":"2024-02-24","l":"Town Hall, Wellington, New Zealand","d":"Hollow Pines\n1. Pinecone Parade\n2. Hollow\n3. Sawdust\n4. Northern Lights Motel\n5. Campfire Radio\nEncore:\n6. Evergreen Blues","c":"concert"},{"t":"Northwind Labs","s":"2024-04-15","e":"2027-03-31","l":"Wellington, New Zealand","d":"Current job.","c":"stage","col":"#f4a261"},{"t":"Sydney trip: Velvet Static","s":"2024-10-18","e":"2024-10-21","l":"Sydney, Australia","d":"Trip to Sydney for the Velvet Static concert on 19 October.","c":"trip","col":"#0ea5e9"},{"t":"Velvet Static","s":"2024-10-19","e":"2024-10-19","l":"Qudos Hall, Sydney, Australia","d":"Playlist: https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M\n\nVelvet Static\n1. Signal Fade\n2. Ghost Frequency\n3. Honey Wire\n4. Tidal\n5. Slow Motion Riot\n6. Afterglow\n7. Satellite Girl\nEncore:\n8. Hum","c":"concert"},{"t":"Christmas at Lake Tekapo 2024-25","s":"2024-12-22","e":"2025-01-04","l":"Lake Tekapo, New Zealand","d":"Christmas and New Year at the lake. Dates are when we actually travelled.","c":"trip","col":"#0ea5e9"},{"t":"Sunday Drivers","s":"2025-02-14","e":"2025-02-14","l":"Meow, Wellington, New Zealand","d":"Setlist to be determined.","c":"concert"},{"t":"Japan: Tokyo and Kyoto","s":"2025-04-04","e":"2025-04-19","l":"Tokyo and Kyoto, Japan","d":"4 Apr: Wellington to Tokyo.\n5-10 Apr: Tokyo (Shibuya, Asakusa, day trip to Nikko).\n12 Apr: a gig in Tokyo, see the event below.\n13-18 Apr: Kyoto and Nara.\n19 Apr: home.","c":"trip","col":"#0ea5e9"},{"t":"DJ Cobalt","s":"2025-04-12","e":"2025-04-12","l":"Club Meridian, Tokyo, Japan","d":"DJ set. No setlist found.","c":"concert"},{"t":"The Paper Lanterns","s":"2025-09-27","e":"2025-09-27","l":"Michael Fowler Centre, Wellington, New Zealand","d":"The Paper Lanterns\n1. Wake Me at the Weir\n2. Midnight Ferry\n3. Cardboard Moon\n4. Harbour Lights\n5. Paper Skies\n6. Tin Roof Rain\nEncore:\n7. Last Train Home","c":"concert"},{"t":"Neon Harbour","s":"2026-02-21","e":"2026-02-21","l":"Waitangi Park, Wellington, New Zealand","d":"Festival headliner. Setlist to be determined.","c":"concert"},{"t":"Velvet Static","s":"2026-06-13","e":"2026-06-13","l":"TSB Arena, Wellington, New Zealand","d":"Velvet Static\n1. Ghost Frequency\n2. Signal Fade\n3. Tidal\n4. Honey Wire\n5. Afterglow\nEncore:\n6. Slow Motion Riot\n7. Hum","c":"concert"},{"t":"Echo Valley","s":"2026-11-07","e":"2026-11-07","l":"Opera House, Wellington, New Zealand","d":"Echo Valley\n1. Valley Floor\n2. Mountain Radio\n3. Cold Creek\n4. Hello Elevation\n5. The Ridge\n6. Snowline\nEncore:\n7. Echoes","c":"concert"}]}</script>
+<script>
+'use strict';
+
+/* =====================================================================
+   SETTINGS
+   ===================================================================== */
+const WEEKS = 52;
+const LONG_DAYS = 45;                // an untagged event this long counts as a life stage
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const CATS = {
+  concert: { label: 'Gigs',         rank: 0, swatch: '#ffd166' },
+  trip:    { label: 'Trips',        rank: 1, swatch: '#0ea5e9' },
+  life:    { label: 'Life events',  rank: 2, swatch: '#e76f51' },
+  other:   { label: 'Other events', rank: 3, swatch: '#8d92ad' },
+  stage:   { label: 'Study & work', rank: 4, swatch: '#2a9d8f' },
+  address: { label: 'Addresses',    rank: 5, swatch: '#c9a227' }
+};
+// Tags written in an event's title or description when you use your own calendar file.
+const TAGS = {
+  '#concert': ['concert'], '#gig': ['concert'], '#address': ['address'], '#home': ['address'],
+  '#primary_school': ['stage', '#3a6ff7'], '#high_school': ['stage', '#e63946'],
+  '#university': ['stage', '#2a9d8f'], '#work': ['stage', '#f4a261'],
+  '#event': ['other'], '#family': ['life', '#e76f51'], '#birth': ['life', '#ec4899'], '#wedding': ['life', '#d4a017'],
+  '#trip': ['trip', '#0ea5e9'], '#holiday': ['trip', '#0ea5e9'], '#travel': ['trip', '#0ea5e9'], '#milestone': ['life', '#84cc16']
+};
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const NOW = new Date();
+const TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
+const S = {
+  title: 'Life in weeks', birth: null, startYear: NOW.getFullYear() - 10, rows: 12,
+  events: [], weekMap: new Map(), view: 'life', zoomStart: NOW.getFullYear() - 1, zoomSpan: 2,
+  sel: null, focus: null, focusRole: '', q: '', cats: { concert: true, trip: true, life: true, other: true, stage: true, address: true }
+};
+let cellEls = new Map();
+const $ = s => document.querySelector(s);
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+/* =====================================================================
+   DATES
+   ===================================================================== */
+function getIsoWeek(date) {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day);
+  const ys = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil((((d - ys) / 86400000) + 1) / 7);
+}
+function getIsoWeekYear(date) {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day);
+  return d.getUTCFullYear();
+}
+function isoWeekStart(isoYear, week) {
+  const jan4 = new Date(isoYear, 0, 4); const dow = (jan4.getDay() + 6) % 7;
+  const mon = new Date(isoYear, 0, 4 - dow); mon.setDate(mon.getDate() + (week - 1) * 7); return mon;
+}
+function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function parseYMD(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function fmtDate(d) { return d.toLocaleDateString('en-NZ', { day: 'numeric', month: 'short', year: 'numeric' }); }
+function fmtLong(d) { return d.toLocaleDateString('en-NZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+function fmtShort(d) { return d.toLocaleDateString('en-NZ', { day: 'numeric', month: 'short' }); }
+function ageAt(date) {
+  if (!S.birth || date < S.birth) return null;
+  let a = date.getFullYear() - S.birth.getFullYear();
+  if (date.getMonth() < S.birth.getMonth() || (date.getMonth() === S.birth.getMonth() && date.getDate() < S.birth.getDate())) a--;
+  return a;
+}
+function humanDuration(days) {
+  if (days < 14) return days + (days === 1 ? ' day' : ' days');
+  if (days < 60) return Math.round(days / 7) + ' weeks';
+  const months = Math.round(days / 30.44);
+  if (months < 24) return months + ' months';
+  const y = Math.floor(months / 12), r = months % 12;
+  return y + (y === 1 ? ' year' : ' years') + (r ? ` ${r} mo` : '');
+}
+function hashString(t) { let h = 0; for (let i = 0; i < t.length; i++) h = ((h * 31) + t.charCodeAt(i)) | 0; return Math.abs(h); }
+
+/* =====================================================================
+   DESCRIPTIONS: tidy text, hide booking details, pull out Spotify links
+   ===================================================================== */
+const BOOKING_RE = /^\s*(order\b|confirmation\b|booking\s*(ref|reference|number|no|code)\b|reference\s*(number|no)\b|ticket\s*(number|no)\b)/i;
+const PHOTOS_RE = /https?:\/\/(?:photos\.app\.goo\.gl|photos\.google\.com|goo\.gl\/photos)\/[^\s<>"]+/g;
+const SPOTIFY_RE = /https?:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?playlist\/[A-Za-z0-9]+[^\s<>"]*/g;
+function prepare(raw) {
+  const spotify = [...new Set(raw.match(SPOTIFY_RE) || [])];
+  const photos = [...new Set(raw.match(PHOTOS_RE) || [])];
+  const out = [];
+  for (let line of raw.split('\n')) {
+    if (/^\s*booking notes/i.test(line)) break;                     // everything after is private
+    const before = line;
+    line = line.replace(/(^|\s)#[A-Za-z0-9_]+/g, '$1');
+    if (line !== before) line = line.replace(/^[\s\-–—:]+/, '');
+    line = line.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+$/, '');
+    if (BOOKING_RE.test(line)) continue;
+    if (/^\s*playlist:\s*(https?:\/\/open\.spotify\.com\S*|not yet added)\s*$/i.test(line)) continue;
+    if (/^\s*(photos?|photo album|album)\s*:\s*https?:\/\/\S+\s*$/i.test(line)) continue;
+    out.push(line);
+  }
+  const tidy = [];
+  for (const l of out) { if (l === '' && (!tidy.length || tidy[tidy.length - 1] === '')) continue; tidy.push(l); }
+  while (tidy.length && tidy[tidy.length - 1] === '') tidy.pop();
+  return { text: tidy.join('\n'), spotify, photos };
+}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+function buildEvent(r, i) {
+  const start = parseYMD(r.s), end = parseYMD(r.e || r.s);
+  const span = Math.max(1, Math.round((end - start) / 86400000) + 1);
+  const cat = CATS[r.c] ? r.c : 'concert';
+  const lane = 'mid';   // every record is a marker; phases get one at the start and one at the end
+  const phase = (cat === 'stage' || (cat === 'other' && span >= LONG_DAYS)) && span > 1;
+  const p = prepare(r.d || '');
+  return {
+    id: i, title: r.t || '(untitled)', start, end, span, phase, roles: {}, markerEnd: cat === 'address' ? start : end,
+    loc: r.l || '', desc: p.text, spotify: p.spotify, photos: p.photos,
+    cat, lane, col: r.col || null, weekKeys: [], match: true,
+    hasSetlist: /^\s*1\.\s/m.test(p.text),
+    hay: `${r.t} ${p.text} ${r.l || ''}`.toLowerCase()
+  };
+}
+function assignColours() {
+  S.events.filter(e => e.cat === 'address').sort((a, b) => a.start - b.start)
+    .forEach((e, i) => { if (!e.col) e.col = `hsl(${Math.round((i * 137.508) % 360)}, 55%, 52%)`; });
+  for (const e of S.events) if (!e.col) e.col = `hsl(${hashString(e.title + ymd(e.start)) % 360}, 78%, 62%)`;
+}
+function weekKeyFor(date) { return getIsoWeekYear(date) + '|' + Math.min(getIsoWeek(date), WEEKS); }
+function buildWeekMap() {
+  S.weekMap = new Map();
+  for (const e of S.events) {
+    e.weekKeys = []; e.roles = {};
+    const add = (day, role) => {
+      const y = getIsoWeekYear(day);
+      if (y < S.startYear || y >= S.startYear + S.rows) return;
+      const k = weekKeyFor(day);
+      if (!e.roles[k]) e.roles[k] = role;
+      if (!e.weekKeys.includes(k)) { e.weekKeys.push(k); if (!S.weekMap.has(k)) S.weekMap.set(k, []); S.weekMap.get(k).push(e); }
+    };
+    if (e.phase) { add(e.start, 'start'); add(e.end, 'end'); }
+    else { const day = new Date(e.start); while (day <= e.markerEnd) { add(day, 'start'); day.setDate(day.getDate() + 1); } }
+  }
+}
+const visible = e => S.cats[e.cat];
+const byRank = (a, b) => CATS[a.cat].rank - CATS[b.cat].rank || a.start - b.start;
+
+// Takes records {t,s,e,l,d,c,col}; rebuilds everything.
+function setData(records, opts) {
+  S.title = opts.title || 'Life in weeks';
+  S.birth = opts.birth ? parseYMD(opts.birth) : null;
+  S.events = records.map(buildEvent);
+  const years = S.events.map(e => e.start.getFullYear());
+  const lastYear = Math.max(NOW.getFullYear(), ...years, 0);
+  if (S.birth) { S.startYear = S.birth.getFullYear(); S.rows = 80; }
+  else {
+    S.startYear = years.length ? Math.min(...years) : NOW.getFullYear() - 10;
+    S.rows = Math.max(lastYear - S.startYear + 1, 5);
+  }
+  const show = opts.show && opts.show.length ? opts.show : Object.keys(CATS);
+  for (const c of Object.keys(CATS)) S.cats[c] = show.includes(c);
+  assignColours(); buildWeekMap();
+  S.zoomStart = Math.min(Math.max(NOW.getFullYear() - 1, S.startYear), S.startYear + S.rows - 1);
+  S.sel = null; S.focus = null;
+  document.title = S.title; $('#title').textContent = S.title;
+  populateZoomYears(); buildChips(); buildExportOptions(); applySearch();
+}
+
+/* =====================================================================
+   ICS (your own calendar file), same parsing as earlier versions
+   ===================================================================== */
+function unescapeICS(v) { return (v || '').replace(/\\n/gi, '\n').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\\\/g, '\\'); }
+function parseICalDate(value, prop) {
+  if (!value) return null;
+  if (/^\d{8}$/.test(value)) return new Date(+value.slice(0, 4), +value.slice(4, 6) - 1, +value.slice(6, 8));
+  const utc = value.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
+  if (utc) return new Date(Date.UTC(+utc[1], +utc[2] - 1, +utc[3], +utc[4], +utc[5], +utc[6]));
+  const loc = value.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/);
+  if (loc) return new Date(+loc[1], +loc[2] - 1, +loc[3], +loc[4], +loc[5], +loc[6]);
+  const p = new Date(value); return isNaN(p) ? null : p;
+}
+// Google Calendar stores descriptions edited in its web page as HTML; turn that back into plain text, keeping link addresses.
+function htmlToText(t) {
+  if (!/<\/?[a-z][^>]*>/i.test(t)) return t;
+  return t.replace(/<a\s[^>]*href=["']([^"']+)["'][^>]*>[\s\S]*?<\/a>/gi, (m, href) => {
+      const g = href.replace(/&amp;/g, '&').match(/^https?:\/\/www\.google\.com\/url\?q=([^&]+)/);   // unwrap Google's redirect links
+      try { return g ? decodeURIComponent(g[1]) : href; } catch (e) { return href; }
+    })
+    .replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li|ul|ol|h\d)>/gi, '\n').replace(/<li[^>]*>/gi, '')
+    .replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+}
+function icsToRecords(text) {
+  const blocks = text.replace(/\r?\n[ \t]/g, '').split('BEGIN:VEVENT'); blocks.shift();
+  const recs = [];
+  for (const block of blocks) {
+    const lines = block.split(/\r?\n/);
+    const ev = { s: null, e: null, t: '', d: '', l: '', allDay: false, cancelled: false, endIsDate: false };
+    for (const line of lines) {
+      if (/^DTSTART(?:;[^:]*)?:/.test(line)) { const i = line.indexOf(':'); const v = line.slice(i + 1).trim(); ev.s = parseICalDate(v); ev.allDay = /^\d{8}$/.test(v); }
+      else if (/^DTEND(?:;[^:]*)?:/.test(line)) { const i = line.indexOf(':'); const v = line.slice(i + 1).trim(); ev.e = parseICalDate(v); ev.endIsDate = /^\d{8}$/.test(v); }
+      else if (line.startsWith('SUMMARY')) ev.t = unescapeICS(line.slice(line.indexOf(':') + 1));
+      else if (line.startsWith('DESCRIPTION')) ev.d = unescapeICS(line.slice(line.indexOf(':') + 1));
+      else if (line.startsWith('LOCATION')) ev.l = unescapeICS(line.slice(line.indexOf(':') + 1));
+      else if (/^STATUS:CANCELLED/i.test(line)) ev.cancelled = true;
+    }
+    if (!ev.s || ev.cancelled) continue;
+    ev.d = htmlToText(ev.d);
+    let end = ev.e || new Date(ev.s);
+    if (ev.endIsDate && end > ev.s) end = addDays(end, -1);                         // Google's all-day end is exclusive
+    if (!ev.endIsDate && end > ev.s && end.getHours() === 0 && end.getMinutes() === 0) end = new Date(end.getTime() - 1000);
+    const found = ((ev.t + ' ' + ev.d).match(/#[a-zA-Z0-9_]+/g) || []).map(x => x.toLowerCase());
+    if (found.includes('#private')) continue;
+    const tag = found.find(x => TAGS[x]);
+    const rec = { t: ev.t.replace(/(^|\s)#[A-Za-z0-9_]+/g, '$1').trim() || '(untitled)', s: ymd(ev.s), e: ymd(end < ev.s ? ev.s : end), l: ev.l, d: ev.d, c: tag ? TAGS[tag][0] : 'other' };
+    if (tag && TAGS[tag][1]) rec.col = TAGS[tag][1];
+    recs.push(rec);
+  }
+  return recs;
+}
+
+/* =====================================================================
+   GRID
+   ===================================================================== */
+function makeCell(year, week, mode) {
+  const key = year + '|' + week;
+  const start = isoWeekStart(year, week), end = addDays(start, 6);
+  const cell = el('div', 'week'); cell.dataset.key = key;
+  if (S.birth && end < S.birth) cell.classList.add('prebirth');
+  if (end < TODAY) cell.classList.add('past'); else if (start <= TODAY) cell.classList.add('today', 'past');
+  if (mode === 'zoom') cell.append(el('div', 'wd', start.getDate() + ' ' + MONTHS[start.getMonth()]));
+
+  const evs = (S.weekMap.get(key) || []).filter(visible).sort(byRank);
+  const lanes = el('div', 'lanes');
+  if (evs.length) {
+    const top = evs.filter(e => e.lane === 'top'), mid = evs.filter(e => e.lane === 'mid'), bot = evs.filter(e => e.lane === 'bottom');
+    lanes.style.gridTemplateRows = mid.length ? `${top.length ? 3 : 0}fr 4fr ${bot.length ? 3 : 0}fr` : '3fr 4fr 3fr';
+    for (const [name, list] of [['top', top], ['mid', mid], ['bottom', bot]]) {
+      const lane = el('div', 'lane ' + name);
+      for (const e of list) {
+        const role = e.phase ? (e.roles[key] || 'start') : '';
+        const seg = el('div', 'seg ' + name + ' ' + e.cat + (role ? ' ' + role : '')); seg.style.backgroundColor = e.col;
+        const sym = e.phase ? (role === 'end' ? '■ ' : '▶ ') : ({ address: '⌂ ', life: '◆ ', trip: '✈ ' }[e.cat] || '');
+        if (mode === 'zoom' && name === 'mid') seg.append(el('span', '', sym + e.title));
+        lane.append(seg);
+      }
+      lanes.append(lane);
+    }
+    if (mid.length) { cell.classList.add('lit'); cell.style.setProperty('--glow', mid[0].col); }
+    cell.tabIndex = 0; cell.setAttribute('role', 'button');
+    cell.setAttribute('aria-label', `${year} week ${week}: ${evs.map(e => e.title).join(', ')}`);
+    if (S.q && !evs.some(e => e.match)) cell.classList.add('dim');
+  } else if (S.q) cell.classList.add('dim');
+  cell.append(lanes); cellEls.set(key, cell); return cell;
+}
+function renderLife(host) {
+  host.className = 'life'; const frag = document.createDocumentFragment();
+  for (let y = 0; y < S.rows; y++) {
+    const year = S.startYear + y;
+    const label = el('button', 'yearLabel' + (y % 5 === 0 ? ' five' : ''), S.birth ? `${year} · ${y}` : String(year));
+    label.type = 'button'; label.dataset.yearJump = year; label.setAttribute('aria-label', 'Zoom in on ' + year);
+    frag.append(label);
+    for (let w = 1; w <= WEEKS; w++) frag.append(makeCell(year, w, 'life'));
+  }
+  host.append(frag);
+}
+function renderZoom(host) {
+  host.className = 'zoom';
+  for (let i = 0; i < S.zoomSpan; i++) {
+    const year = S.zoomStart + i; if (year < S.startYear || year >= S.startYear + S.rows) continue;
+    const block = el('section', 'yearblock'); const h = el('h3', '', String(year));
+    if (S.birth) h.append(el('span', '', 'age ' + (year - S.startYear)));
+    block.append(h); const grid = el('div', 'qgrid');
+    for (let q = 0; q < 4; q++) {
+      const a = addDays(isoWeekStart(year, q * 13 + 1), 3), b = isoWeekStart(year, q * 13 + 13);
+      grid.append(el('div', 'qlabel', `${MONTHS[a.getMonth()]} – ${MONTHS[b.getMonth()]}`));
+      for (let c = 1; c <= 13; c++) grid.append(makeCell(year, q * 13 + c, 'zoom'));
+    }
+    block.append(grid); host.append(block);
+  }
+}
+function venueOf(e) { return (e.loc || '').split(',')[0].trim(); }
+function renderList(host) {
+  host.className = 'list';
+  const items = [];
+  for (const e of S.events.filter(x => visible(x) && x.match)) {
+    if (e.phase) { items.push({ e, role: 'start', date: e.start }, { e, role: 'end', date: e.end }); }
+    else items.push({ e, role: '', date: e.start });
+  }
+  items.sort((a, b) => b.date - a.date || a.e.id - b.e.id);
+  if (!items.length) { host.append(el('p', '', 'Nothing matches.')); return; }
+  let year = null, ul = null;
+  for (const it of items) {
+    const e = it.e, y = it.date.getFullYear();
+    if (y !== year) {
+      year = y; const n = items.filter(x => x.date.getFullYear() === y).length;
+      const h = el('h3', '', String(y)); h.append(el('span', '', n + (n === 1 ? ' event' : ' events'))); host.append(h);
+      ul = el('ul'); host.append(ul);
+    }
+    const li = el('li'); const b = el('button'); b.type = 'button'; b.dataset.id = e.id; b.dataset.role = it.role;
+    if (S.focus === e.id && (S.focusRole || '') === it.role) b.classList.add('sel');
+    const dot = el('span', 'dot'); dot.style.background = e.col;
+    const mid = el('span');
+    mid.append(document.createTextNode((it.role === 'start' ? 'Started ' : it.role === 'end' ? 'Finished ' : e.cat === 'address' ? 'Moved to ' : '') + e.title));
+    if (venueOf(e) && e.cat === 'concert') mid.append(el('span', 'venue', venueOf(e)));
+    const bits = e.cat !== 'concert' ? [CATS[e.cat].label] : [e.spotify.length ? 'playlist' : e.hasSetlist ? 'setlist' : '', e.photos.length ? 'photos' : ''].filter(Boolean);
+    const tags = el('span', 'tag' + (e.cat === 'concert' && e.spotify.length ? ' play' : ''), bits.join(' · '));
+    b.append(dot, el('span', 'when', fmtShort(it.date)), mid, tags); li.append(b); ul.append(li);
+  }
+}
+function updateHighlights() {
+  const f = S.events.find(e => e.id === S.focus); const keys = f ? new Set(f.weekKeys) : null;
+  for (const [k, c] of cellEls) { c.classList.toggle('sel', k === S.sel); c.classList.toggle('focus', !!keys && keys.has(k) && k !== S.sel); }
+}
+
+/* =====================================================================
+   DETAILS PANEL: one "setlist sheet" per event
+   ===================================================================== */
+function linkify(parent, text) {
+  let last = 0;
+  for (const m of text.matchAll(/https?:\/\/[^\s<>"]+/g)) {
+    let url = m[0]; const trail = url.match(/[.,;:)\]]+$/); if (trail) url = url.slice(0, -trail[0].length);
+    parent.append(document.createTextNode(text.slice(last, m.index)));
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    let label = url; try { const u = new URL(url); label = u.hostname.replace(/^www\./, '') + (u.pathname.length > 1 ? u.pathname : ''); } catch (e) {}
+    a.textContent = label.length > 46 ? label.slice(0, 43) + '…' : label; parent.append(a); last = m.index + url.length;
+  }
+  parent.append(document.createTextNode(text.slice(last)));
+}
+function setlistBody(text) {
+  const box = el('div', 'setlist'); const lines = text.split('\n');
+  lines.forEach((ln, i) => {
+    if (!ln.trim()) { box.append(el('div', 'gap')); return; }
+    let cls = 'line';
+    if (/^\d+\.\s/.test(ln)) cls = 'song';
+    else if (/^encore:?$/i.test(ln.trim())) cls = 'enc';
+    else if (/^\d+\.\s/.test(lines[i + 1] || '')) cls = 'artist';
+    const d = el('div', cls); linkify(d, ln); box.append(d);
+  });
+  return box;
+}
+function timeline() {
+  const items = [];
+  for (const e of S.events.filter(visible)) {
+    if (!e.weekKeys.length) continue;
+    if (e.phase) { items.push({ e, role: 'start', date: e.start }, { e, role: 'end', date: e.end }); }
+    else items.push({ e, role: '', date: e.start });
+  }
+  return items.sort((a, b) => a.date - b.date || a.e.id - b.e.id);
+}
+function sheet(e, key) {
+  const s = el('article', 'sheet'); s.style.borderTopColor = e.col;
+  s.append(el('h3', '', e.title));
+  const role = e.phase ? (e.roles[key] || 'start') : '';
+  const when = role === 'end' ? 'Finished ' + fmtLong(e.end) : role === 'start' ? 'Started ' + fmtLong(e.start) : e.cat === 'address' ? 'Moved in ' + fmtLong(e.start) : e.span > 1 ? `${fmtDate(e.start)} to ${fmtDate(e.end)}` : fmtLong(e.start);
+  const age = ageAt(role === 'end' ? e.end : e.start);
+  s.append(el('div', 'when', when + (age !== null ? ` · age ${age}` : '')));
+  if (e.span > 1 && e.cat === 'address') s.append(el('div', 'stay', `Stayed ${humanDuration(e.span)}, until ${fmtDate(e.end)}`));
+  else if (e.cat === 'trip' && e.span > 1) s.append(el('div', 'stay', `${humanDuration(e.span)} away`));
+  else if (e.phase) s.append(el('div', 'stay', `${fmtDate(e.start)} to ${fmtDate(e.end)} (${humanDuration(e.span)})`));
+  if (e.loc) {
+    const w = el('div', 'where'); const a = document.createElement('a');
+    a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.loc);
+    a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = e.loc; w.append(a); s.append(w);
+  }
+  e.spotify.forEach((url, i) => {
+    const a = document.createElement('a'); a.className = 'spotify'; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = e.spotify.length > 1 ? `Open playlist ${i + 1} in Spotify` : 'Open playlist in Spotify'; s.append(a);
+  });
+  e.photos.forEach((url, i) => {
+    const a = document.createElement('a'); a.className = 'spotify photos'; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = e.photos.length > 1 ? `Photo album ${i + 1}` : 'Photo album'; s.append(a);
+  });
+  const id = e.spotify.length && (e.spotify[0].match(/playlist\/([A-Za-z0-9]+)/) || [])[1];
+  if (id) {
+    const slot = el('div'); const btn = el('button', 'playbtn', 'Play it here'); btn.type = 'button';
+    btn.addEventListener('click', () => {
+      if (slot.firstChild) { slot.replaceChildren(); btn.textContent = 'Play it here'; return; }
+      const f = document.createElement('iframe'); f.className = 'embed'; f.title = 'Spotify playlist for ' + e.title;
+      f.src = 'https://open.spotify.com/embed/playlist/' + id; f.allow = 'encrypted-media; clipboard-write'; f.loading = 'lazy';
+      slot.append(f); btn.textContent = 'Hide player';
+    });
+    s.append(btn, slot);
+  }
+  if (e.desc) s.append(setlistBody(e.desc));
+  const moves = el('div', 'moves');
+  {
+    const list = timeline(), i = list.findIndex(x => x.e.id === e.id && x.role === role);
+    const prev = el('button', '', '← Earlier event'), next = el('button', '', 'Later event →');
+    prev.type = next.type = 'button'; prev.disabled = i <= 0; next.disabled = i < 0 || i >= list.length - 1;
+    prev.addEventListener('click', () => goToItem(list[i - 1])); next.addEventListener('click', () => goToItem(list[i + 1]));
+    moves.append(prev, next);
+  }
+  if (e.weekKeys.length) {
+    const z = el('button', '', 'Zoom to this year'); z.type = 'button';
+    z.addEventListener('click', () => { S.focus = e.id; enterZoom(Number(e.weekKeys[0].split('|')[0])); }); moves.append(z);
+  }
+  s.append(moves); return s;
+}
+function renderPanel() {
+  const p = $('#panel'); p.replaceChildren();
+  if (!S.events.length) { renderWelcome(p); return; }
+  if (!S.sel) {
+    p.append(el('h2', '', 'Details'));
+    p.append(el('p', 'lead', S.view === 'list' ? 'Pick an event to see its details, setlist and playlist.' : 'Click a square to see that week’s events, with setlists, venues and playlists. Use the event list for a plain index.'));
+    if (S.q) { const n = S.events.filter(e => visible(e) && e.match).length; p.append(el('p', 'lead', `${n} match${n === 1 ? '' : 'es'} for “${S.q}”. Matching weeks stay lit.`)); }
+    return;
+  }
+  const [year, week] = S.sel.split('|').map(Number); const start = isoWeekStart(year, week), end = addDays(start, 6);
+  const head = el('div', 'headrow'); const t = el('div');
+  t.append(el('div', 'kicker', `Week ${week}, ${year}`), el('div', 'big', `${fmtShort(start)} – ${fmtDate(end)}`));
+  const close = el('button', 'close', 'Close'); close.type = 'button'; close.addEventListener('click', clearSel); head.append(t, close); p.append(head);
+  const all = (S.weekMap.get(S.sel) || []).filter(visible).sort(byRank);
+  if (!all.length) p.append(el('p', 'lead', 'Nothing recorded in this week.'));
+  all.forEach(e => p.append(sheet(e, S.sel)));
+}
+function renderWelcome(p) {
+  const w = el('div', 'welcome');
+  w.append(el('h2', '', 'Start with your calendar'));
+  const ol = el('ol');
+  ['Export your calendar as an .ics file (Google Calendar: Settings, Import & export, Export).',
+   'Put #concert in the title or description of each gig you want shown.',
+   'Open “Use your own calendar” on the left and load the file.',
+   'Download it as a shareable page to post for friends.'].forEach(t => ol.append(el('li', '', t)));
+  w.append(ol); p.append(w);
+}
+
+/* =====================================================================
+   INTERACTION
+   ===================================================================== */
+function selectKey(k) { S.sel = k; history.replaceState(null, '', '#w' + k.replace('|', '-')); updateHighlights(); renderPanel(); highlightListRow(); }
+function clearSel() { S.sel = null; S.focus = null; S.focusRole = ''; history.replaceState(null, '', location.pathname + location.search); updateHighlights(); renderPanel(); highlightListRow(); }
+function highlightListRow() { document.querySelectorAll('.list button').forEach(b => b.classList.toggle('sel', Number(b.dataset.id) === S.focus && b.dataset.role === (S.focusRole || ''))); }
+function clampStart(y) { return Math.min(Math.max(y, S.startYear), S.startYear + S.rows - 1); }
+function enterZoom(year) { S.view = 'zoom'; S.zoomStart = clampStart(year); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function goToItem(it) {
+  if (!it) return;
+  const e = it.e, key = weekKeyFor(it.role === 'end' ? e.end : e.start);
+  S.sel = key; S.focus = e.id; S.focusRole = it.role;
+  const y = Number(key.split('|')[0]);
+  if (S.view === 'zoom' && (y < S.zoomStart || y >= S.zoomStart + S.zoomSpan)) S.zoomStart = clampStart(y);
+  render(); history.replaceState(null, '', '#w' + key.replace('|', '-'));
+  const row = document.querySelector(`.list button[data-id="${e.id}"][data-role="${it.role}"]`);
+  const target = S.view === 'list' ? row : cellEls.get(key);
+  if (target) target.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+}
+function goToEvent(e) { if (e && e.weekKeys.length) goToItem({ e, role: e.phase ? 'start' : '', date: e.start }); }
+
+function applySearch() { for (const e of S.events) e.match = !S.q || e.hay.includes(S.q); }
+
+function buildChips() {
+  const host = $('#chips'); host.replaceChildren();
+  const present = Object.keys(CATS).filter(c => S.events.some(e => e.cat === c));
+  host.hidden = present.length < 2;
+  for (const c of present) {
+    const label = el('label', 'chip'); const input = document.createElement('input'); input.type = 'checkbox'; input.checked = S.cats[c];
+    const sw = el('span', 'sw'); sw.style.background = CATS[c].swatch;
+    label.append(input, sw, document.createTextNode(CATS[c].label), el('span', 'count', String(S.events.filter(e => e.cat === c).length)));
+    label.classList.toggle('off', !S.cats[c]);
+    input.addEventListener('change', () => { S.cats[c] = input.checked; label.classList.toggle('off', !input.checked); render(); });
+    host.append(label);
+  }
+}
+function populateZoomYears() {
+  const sel = $('#zoomYear'); sel.replaceChildren();
+  for (let y = 0; y < S.rows; y++) { const o = el('option', '', String(S.startYear + y) + (S.birth ? ` (age ${y})` : '')); o.value = S.startYear + y; sel.append(o); }
+}
+function renderStats() {
+  const box = $('#stats'); box.replaceChildren();
+  const g = S.events.filter(e => e.cat === 'concert');
+  const other = S.events.filter(e => e.cat !== 'concert').length;
+  if (g.length) {
+    const venues = new Set(g.map(e => venueOf(e).toLowerCase()).filter(Boolean));
+    const pl = g.filter(e => e.spotify.length).length, withSet = g.filter(e => e.hasSetlist).length;
+    const counts = {}; g.forEach(e => { const y = e.start.getFullYear(); counts[y] = (counts[y] || 0) + 1; });
+    const busy = Object.entries(counts).sort((a, b) => b[1] - a[1] || b[0] - a[0])[0];
+    const yrs = Object.keys(counts).length;
+    box.append(el('b', '', String(g.length)), ` gigs across ${yrs} ${yrs === 1 ? 'year' : 'years'}, ${venues.size} ${venues.size === 1 ? 'venue' : 'venues'}. `,
+      el('b', '', String(withSet)), ' with a setlist, ', el('b', '', String(pl)), ` with a playlist. Busiest year: ${busy[0]} (${busy[1]}).`);
+  }
+  if (other) box.append(document.createTextNode((g.length ? ' ' : '') + `${other} life events and phases.`));
+}
+function renderLegend() {
+  const box = $('#legend'); box.replaceChildren();
+  const has = c => S.events.some(e => e.cat === c);
+  if (!S.events.length || [...Object.keys(CATS)].filter(has).length < 2) return;
+  for (const [cls, label, cat] of [['', 'Gig', 'concert'], ['trip', 'Trip', 'trip'], ['life', 'Life event', 'life'], ['address', 'Move', 'address'], ['stage', 'Start of study or work', 'stage'], ['stageend', 'End', 'stage']]) {
+    if (!has(cat)) continue;
+    const item = el('span', 'item'); item.append(el('span', 'sw ' + cls), document.createTextNode(label)); box.append(item);
+  }
+}
+function syncToolbar() {
+  for (const [id, v] of [['#btnLife', 'life'], ['#btnZoom', 'zoom'], ['#btnList', 'list']]) $(id).setAttribute('aria-pressed', String(S.view === v));
+  $('#zoomControls').hidden = S.view !== 'zoom'; $('#zoomYear').value = S.zoomStart; $('#zoomSpan').value = String(S.zoomSpan);
+  $('#howto').hidden = S.view === 'list';
+}
+function render() {
+  syncToolbar(); renderStats(); renderLegend();
+  const host = $('#grid'); host.replaceChildren(); cellEls = new Map();
+  if (S.view === 'life') renderLife(host); else if (S.view === 'zoom') renderZoom(host); else renderList(host);
+  updateHighlights(); renderPanel();
+}
+
+/* =====================================================================
+   LOADING A CALENDAR FILE AND SAVING A SHAREABLE PAGE
+   ===================================================================== */
+function recordOf(e, withAddress) {
+  const links = [...e.spotify.map(u => 'Playlist: ' + u), ...e.photos.map(u => 'Photos: ' + u)];
+  const d = links.length ? links.join('\n') + (e.desc ? '\n\n' + e.desc : '') : e.desc;
+  const r = { t: e.title, s: ymd(e.start), e: ymd(e.end), l: (e.cat === 'address' && !withAddress) ? '' : e.loc, d, c: e.cat };
+  if (e.cat !== 'concert' && e.col && e.col[0] === '#') r.col = e.col;
+  return r;
+}
+function buildExportOptions() {
+  const host = $('#exportCats'); host.replaceChildren();
+  host.append(document.createTextNode('Put in the file: '));
+  for (const c of Object.keys(CATS)) {
+    if (!S.events.some(e => e.cat === c)) continue;
+    const label = el('label'); const input = document.createElement('input'); input.type = 'checkbox'; input.checked = true; input.dataset.cat = c;
+    label.append(input, document.createTextNode(' ' + CATS[c].label)); host.append(label);
+  }
+}
+function snapshotJSON() {
+  const cats = [...document.querySelectorAll('#exportCats input')].filter(i => i.checked).map(i => i.dataset.cat);
+  const withAddr = $('#exportAddr').checked, withBirth = $('#exportBirth').checked;
+  const events = S.events.filter(e => cats.includes(e.cat)).sort((a, b) => a.start - b.start).map(e => recordOf(e, withAddr));
+  const show = $('#exportShow').value === 'concert' && cats.includes('concert') ? ['concert'] : cats;
+  const snap = { title: S.title, birth: withBirth && S.birth ? ymd(S.birth) : null, show, events };
+  return JSON.stringify(snap).replace(/</g, '\\u003c');
+}
+function downloadPage() {
+  const clone = document.documentElement.cloneNode(true);
+  for (const sel of ['#grid', '#panel', '#chips', '#legend', '#stats', '#status', '#exportCats', '#zoomYear']) clone.querySelector(sel).replaceChildren();
+  clone.querySelector('#tools').removeAttribute('open');
+  clone.querySelector('#grid').removeAttribute('class');
+  clone.querySelector('#chips').setAttribute('hidden', '');
+  clone.querySelector('#zoomControls').setAttribute('hidden', '');
+  clone.querySelector('#snapshot').textContent = snapshotJSON();
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  a.download = 'life_in_weeks_diary.html'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function init() {
+  let snap = {}; try { snap = JSON.parse($('#snapshot').textContent || '{}') || {}; } catch (e) {}
+  const narrow = window.matchMedia('(max-width: 700px)').matches;
+  if (narrow) S.view = 'list';
+  setData(snap.events || [], { title: snap.title, birth: snap.birth, show: snap.show });
+  $('#birthInput').value = snap.birth || '';
+  $('#exportBirth').checked = !!snap.birth;
+  $('#status').textContent = S.events.length ? '' : 'No events yet. Open “Use your own calendar” to load a file.';
+  if (!S.events.length) $('#tools').open = true;
+
+  $('#btnLife').addEventListener('click', () => { S.view = 'life'; render(); });
+  $('#btnZoom').addEventListener('click', () => { S.view = 'zoom'; if (S.sel) S.zoomStart = clampStart(Number(S.sel.split('|')[0])); render(); });
+  $('#btnList').addEventListener('click', () => { S.view = 'list'; render(); });
+  $('#zoomYear').addEventListener('change', e => { S.zoomStart = Number(e.target.value); render(); });
+  $('#zoomSpan').addEventListener('change', e => { S.zoomSpan = Number(e.target.value); render(); });
+  $('#zoomPrev').addEventListener('click', () => { S.zoomStart = clampStart(S.zoomStart - S.zoomSpan); render(); });
+  $('#zoomNext').addEventListener('click', () => { S.zoomStart = clampStart(S.zoomStart + S.zoomSpan); render(); });
+  $('#zoomToday').addEventListener('click', () => { S.zoomStart = clampStart(NOW.getFullYear()); render(); });
+  let timer = null;
+  $('#search').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => { S.q = e.target.value.trim().toLowerCase(); applySearch(); render(); }, 150); });
+
+  $('#fileInput').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    try {
+      const recs = icsToRecords(await f.text());
+      if (!recs.length) throw new Error('no events found in that file');
+      setData(recs, { title: S.title, birth: $('#birthInput').value || null });
+      $('#status').textContent = `${recs.length} events loaded from ${f.name}. Tag gigs with #concert to see them lit.`;
+      S.view = 'life'; render();
+    } catch (err) { $('#status').textContent = 'Could not read that file: ' + err.message; }
+    e.target.value = '';
+  });
+  $('#birthInput').addEventListener('change', e => {
+    const recs = S.events.map(ev => recordOf(ev, true));
+    setData(recs, { title: S.title, birth: e.target.value || null, show: Object.keys(CATS).filter(c => S.cats[c]) }); render();
+  });
+  $('#btnExport').addEventListener('click', downloadPage);
+
+  const host = $('#grid');
+  host.addEventListener('click', e => {
+    const j = e.target.closest('[data-year-jump]'); if (j) { enterZoom(Number(j.dataset.yearJump)); return; }
+    const row = e.target.closest('.list button'); if (row) { const ev = S.events.find(x => x.id === Number(row.dataset.id)); if (ev) { S.focus = ev.id; S.focusRole = row.dataset.role; selectKey(weekKeyFor(row.dataset.role === 'end' ? ev.end : ev.start)); } return; }
+    const c = e.target.closest('.week'); if (c) { S.focus = null; S.focusRole = ''; selectKey(c.dataset.key); }
+  });
+  host.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const c = e.target.closest('.week'); if (c) { e.preventDefault(); selectKey(c.dataset.key); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sel && document.activeElement.tagName !== 'INPUT') clearSel(); });
+
+  const h = location.hash.match(/^#w(\d{4})-(\d{1,2})$/); if (h) S.sel = h[1] + '|' + Number(h[2]);
+  render();
+}
+init();
+</script>
+</body>
+</html>

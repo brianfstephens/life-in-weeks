@@ -1,0 +1,14 @@
+# Your own calendar exports and personal pages never belong in the public repo.
+my-*.ics
+my-*.html
+private/
+*.ics
+!sample/sample-calendar.ics
+Timeline.json
+
+# Editor and system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/

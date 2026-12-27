@@ -1,0 +1,601 @@
+{
+ "title": "Life in weeks: sample diary",
+ "birth": "1990-03-15",
+ "show": [
+  "concert",
+  "trip",
+  "life",
+  "stage",
+  "address",
+  "other"
+ ],
+ "events": [
+  {
+   "t": "Kowhai Street family home",
+   "s": "1990-03-15",
+   "e": "2008-02-20",
+   "l": "Hamilton, New Zealand",
+   "d": "Grew up here.",
+   "c": "address",
+   "tag": "#address"
+  },
+  {
+   "t": "Born",
+   "s": "1990-03-15",
+   "e": "1990-03-15",
+   "l": "Hamilton, New Zealand",
+   "d": "",
+   "c": "life",
+   "tag": "#birth",
+   "col": "#ec4899"
+  },
+  {
+   "t": "Primary School",
+   "s": "1995-02-01",
+   "e": "2002-12-12",
+   "l": "Hamilton, New Zealand",
+   "d": "",
+   "c": "stage",
+   "tag": "#primary_school",
+   "col": "#3a6ff7"
+  },
+  {
+   "t": "High School",
+   "s": "2003-02-03",
+   "e": "2007-11-30",
+   "l": "Hamilton, New Zealand",
+   "d": "",
+   "c": "stage",
+   "tag": "#high_school",
+   "col": "#e63946"
+  },
+  {
+   "t": "Rutherford Hall",
+   "s": "2008-02-25",
+   "e": "2008-12-05",
+   "l": "Christchurch, New Zealand",
+   "d": "Moved to Christchurch for university.",
+   "c": "address",
+   "tag": "#address"
+  },
+  {
+   "t": "University",
+   "s": "2008-02-25",
+   "e": "2011-11-04",
+   "l": "Christchurch, New Zealand",
+   "d": "Engineering degree.",
+   "c": "stage",
+   "tag": "#university",
+   "col": "#2a9d8f"
+  },
+  {
+   "t": "Lowtide",
+   "s": "2008-08-09",
+   "e": "2008-08-09",
+   "l": "The Gloaming, Christchurch, New Zealand",
+   "d": "Setlist to be determined.",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Rata Street Flat",
+   "s": "2009-02-16",
+   "e": "2011-11-30",
+   "l": "Christchurch, New Zealand",
+   "d": "First flat.",
+   "c": "address",
+   "tag": "#address"
+  },
+  {
+   "t": "Summer Sounds Festival",
+   "s": "2010-01-30",
+   "e": "2010-01-30",
+   "l": "Hagley Park, Christchurch, New Zealand",
+   "d": "Festival. Setlist to be determined (acts seen not yet confirmed).",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "The Paper Lanterns",
+   "s": "2011-05-21",
+   "e": "2011-05-21",
+   "l": "Town Hall, Dunedin, New Zealand",
+   "d": "The Paper Lanterns\n1. Midnight Ferry\n2. Paper Skies\n3. Slow Burn Summer\n4. Harbour Lights\n5. Wake Me at the Weir\n6. Cardboard Moon\n7. Tin Roof Rain\n8. Never the Same River\nEncore:\n9. Last Train Home",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Graduation day",
+   "s": "2011-12-10",
+   "e": "2011-12-10",
+   "l": "Christchurch, New Zealand",
+   "d": "Graduated with a degree in engineering.",
+   "c": "life",
+   "tag": "#milestone",
+   "col": "#84cc16"
+  },
+  {
+   "t": "Tui Terrace Flat",
+   "s": "2012-02-01",
+   "e": "2015-05-31",
+   "l": "Wellington, New Zealand",
+   "d": "Moved to Wellington for the first job.",
+   "c": "address",
+   "tag": "#address"
+  },
+  {
+   "t": "Harbour Engineering",
+   "s": "2012-02-06",
+   "e": "2018-06-29",
+   "l": "Wellington, New Zealand",
+   "d": "First job after university.",
+   "c": "stage",
+   "tag": "#work",
+   "col": "#f4a261"
+  },
+  {
+   "t": "Hollow Pines",
+   "s": "2012-09-15",
+   "e": "2012-09-15",
+   "l": "The Rialto, Wellington, New Zealand",
+   "d": "Setlist to be determined.",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Queenstown: Jamie and Priya's wedding",
+   "s": "2013-04-11",
+   "e": "2013-04-15",
+   "l": "Queenstown, New Zealand",
+   "d": "Drove down for Jamie and Priya's wedding on 13 April.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "Jamie and Priya's wedding",
+   "s": "2013-04-13",
+   "e": "2013-04-13",
+   "l": "Queenstown, New Zealand",
+   "d": "",
+   "c": "life",
+   "tag": "#wedding",
+   "col": "#d4a017"
+  },
+  {
+   "t": "Moth & Flame",
+   "s": "2013-11-02",
+   "e": "2013-11-02",
+   "l": "Opera House, Wellington, New Zealand",
+   "d": "Kettle Drum (support): setlist to be determined\n\nMoth & Flame\n1. Ember Season\n2. Moth to a Candle\n3. Paper Wings\n4. Ashes in the Wind\n5. Burn Slow\n6. Phoenix Road\nEncore:\n7. Flame Out",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Echo Valley",
+   "s": "2014-02-08",
+   "e": "2014-02-08",
+   "l": "Waitangi Park, Wellington, New Zealand",
+   "d": "Festival. Setlist to be determined (acts seen not yet confirmed).",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Europe: Italy and Portugal",
+   "s": "2014-06-20",
+   "e": "2014-07-22",
+   "l": "Italy and Portugal",
+   "d": "20 Jun: Wellington to Rome via Singapore (landed 21 Jun).\n21-24 Jun: Rome.\n25-28 Jun: Florence and Cinque Terre by train.\n29 Jun-3 Jul: Venice, then the sleeper train to Vienna.\n4-10 Jul: Lisbon and Sintra.\n11-19 Jul: Porto and the Douro Valley.\n20 Jul: Porto to Wellington via Dubai. Home on 22 Jul.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "Neon Harbour",
+   "s": "2015-04-18",
+   "e": "2015-04-18",
+   "l": "Michael Fowler Centre, Wellington, New Zealand",
+   "d": "Neon Harbour\n1. Static Heart\n2. Concrete Garden\n3. Night Bus\n4. Velvet Hour\n5. Glass Houses\n6. Overdrive\n7. Pale Fire\nEncore:\n8. Closer to Zero",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Karaka Lane (first home)",
+   "s": "2015-06-01",
+   "e": "2026-12-31",
+   "l": "Wellington, New Zealand",
+   "d": "Bought our first home.",
+   "c": "address",
+   "tag": "#address"
+  },
+  {
+   "t": "Rugby World Cup final party",
+   "s": "2015-10-31",
+   "e": "2015-10-31",
+   "l": "Our flat",
+   "d": "Watched the final with the whole flat.",
+   "c": "other",
+   "tag": "#event"
+  },
+  {
+   "t": "Canada trip",
+   "s": "2016-07-01",
+   "e": "2016-07-24",
+   "l": "Vancouver and Whistler, Canada",
+   "d": "Stayed in Vancouver, road trip to Whistler and back through the Sea to Sky highway.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "Sunday Drivers",
+   "s": "2016-11-12",
+   "e": "2016-11-12",
+   "l": "Meow, Wellington, New Zealand",
+   "d": "Setlist to be determined.",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Our wedding",
+   "s": "2017-02-18",
+   "e": "2017-02-18",
+   "l": "Nelson, New Zealand",
+   "d": "Our wedding day.",
+   "c": "life",
+   "tag": "#wedding",
+   "col": "#d4a017"
+  },
+  {
+   "t": "Honeymoon: Fiji",
+   "s": "2017-02-20",
+   "e": "2017-03-03",
+   "l": "Fiji",
+   "d": "Beach, snorkelling and far too many cocktails.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "The Paper Lanterns",
+   "s": "2017-10-07",
+   "e": "2017-10-07",
+   "l": "Town Hall, Wellington, New Zealand",
+   "d": "Playlist: https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M\n\nThe Paper Lanterns (anniversary tour)\n1. Paper Skies\n2. Midnight Ferry\n3. Harbour Lights\n4. Tin Roof Rain\n5. Slow Burn Summer\n6. Cardboard Moon\n7. Wake Me at the Weir\nEncore:\n8. Last Train Home\n9. Never the Same River",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "South Island road trip",
+   "s": "2018-01-02",
+   "e": "2018-01-14",
+   "l": "South Island, New Zealand",
+   "d": "Nelson, Abel Tasman, the West Coast and home over Arthurs Pass.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "Bluebird Parade",
+   "s": "2018-03-17",
+   "e": "2018-03-17",
+   "l": "San Fran, Wellington, New Zealand",
+   "d": "Setlist to be determined.",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Brightside Studio",
+   "s": "2018-07-16",
+   "e": "2024-03-29",
+   "l": "Wellington, New Zealand",
+   "d": "",
+   "c": "stage",
+   "tag": "#work",
+   "col": "#f4a261"
+  },
+  {
+   "t": "First marathon",
+   "s": "2018-10-28",
+   "e": "2018-10-28",
+   "l": "Christchurch, New Zealand",
+   "d": "Finished in 4:12.",
+   "c": "life",
+   "tag": "#milestone",
+   "col": "#84cc16"
+  },
+  {
+   "t": "Wellington trip: Neon Harbour",
+   "s": "2019-05-17",
+   "e": "2019-05-20",
+   "l": "Wellington, New Zealand",
+   "d": "Trip to Wellington for the Neon Harbour concert on 18 May.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "Neon Harbour",
+   "s": "2019-05-18",
+   "e": "2019-05-18",
+   "l": "TSB Arena, Wellington, New Zealand",
+   "d": "Playlist: https://open.spotify.com/playlist/37i9dQZF1DX4JAvHpjipBk\nPhotos: https://photos.google.com/share/EXAMPLE-album-link\n\nNeon Harbour (Glass Houses tour)\n1. Night Bus\n2. Static Heart\n3. Overdrive\n4. Glass Houses\n5. Concrete Garden\n6. Pale Fire\n7. Velvet Hour\nEncore:\n8. Closer to Zero\n9. Neon Harbour",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Mia born",
+   "s": "2019-09-02",
+   "e": "2019-09-02",
+   "l": "",
+   "d": "",
+   "c": "life",
+   "tag": "#birth",
+   "col": "#ec4899"
+  },
+  {
+   "t": "Auckland: work conference",
+   "s": "2019-11-04",
+   "e": "2019-11-08",
+   "l": "Auckland, New Zealand",
+   "d": "Work trip to the Digital Summit conference.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "Marlowe Quartet",
+   "s": "2019-12-07",
+   "e": "2019-12-07",
+   "l": "Town Hall, Wellington, New Zealand",
+   "d": "Three string quartets. Programme not recorded.",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Static Bloom",
+   "s": "2020-02-22",
+   "e": "2020-02-22",
+   "l": "Pukeahu National War Memorial Park, Wellington, New Zealand",
+   "d": "Festival. Setlist to be determined (acts seen not yet confirmed).",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Wanaka: Tom and Beth's wedding",
+   "s": "2021-01-14",
+   "e": "2021-01-18",
+   "l": "Wanaka, New Zealand",
+   "d": "Trip to Wanaka for Tom and Beth's wedding on 16 January.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "Tom and Beth's wedding",
+   "s": "2021-01-16",
+   "e": "2021-01-16",
+   "l": "Wanaka, New Zealand",
+   "d": "",
+   "c": "life",
+   "tag": "#wedding",
+   "col": "#d4a017"
+  },
+  {
+   "t": "Echo Valley",
+   "s": "2021-02-27",
+   "e": "2021-02-27",
+   "l": "Opera House, Wellington, New Zealand",
+   "d": "Setlist to be determined.",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Routeburn Track Great Walk",
+   "s": "2021-03-20",
+   "e": "2021-03-24",
+   "l": "Routeburn Track, Fiordland, New Zealand",
+   "d": "Walked the Routeburn Track with friends.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "Salt Road",
+   "s": "2022-03-12",
+   "e": "2022-03-12",
+   "l": "The Hunter Lounge, Wellington, New Zealand",
+   "d": "Salt Road\n1. Tailwind\n2. Salt and Pepper Sky\n3. Dust Devils\n4. Cattle Grid\n5. Long Way Round\n6. Highway Hymn\nEncore:\n7. Old Dog Blues\n8. Home by Dawn",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Noah born",
+   "s": "2022-04-21",
+   "e": "2022-04-21",
+   "l": "",
+   "d": "",
+   "c": "life",
+   "tag": "#birth",
+   "col": "#ec4899"
+  },
+  {
+   "t": "Lowtide",
+   "s": "2022-11-26",
+   "e": "2022-11-26",
+   "l": "Meow, Wellington, New Zealand",
+   "d": "Setlist to be determined.",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Christmas at Lake Tekapo 2022-23",
+   "s": "2022-12-23",
+   "e": "2023-01-02",
+   "l": "Lake Tekapo, New Zealand",
+   "d": "Christmas and New Year at the lake. Dates are when we actually travelled.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "Moth & Flame",
+   "s": "2023-02-18",
+   "e": "2023-02-18",
+   "l": "Opera House, Wellington, New Zealand",
+   "d": "Moth & Flame\n1. Paper Wings\n2. Ember Season\n3. Burn Slow\n4. Moth to a Candle\n5. Ashes in the Wind\nEncore:\n6. Phoenix Road\n7. Flame Out",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Gran's 90th birthday",
+   "s": "2023-08-12",
+   "e": "2023-08-12",
+   "l": "Hamilton, New Zealand",
+   "d": "Four generations in one room.",
+   "c": "life",
+   "tag": "#milestone",
+   "col": "#84cc16"
+  },
+  {
+   "t": "Kettle Drum",
+   "s": "2023-10-14",
+   "e": "2023-10-14",
+   "l": "San Fran, Wellington, New Zealand",
+   "d": "Setlist to be determined.",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Christmas at Lake Tekapo 2023-24",
+   "s": "2023-12-22",
+   "e": "2024-01-03",
+   "l": "Lake Tekapo, New Zealand",
+   "d": "Christmas and New Year at the lake. Dates are when we actually travelled.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "Harbour fireworks",
+   "s": "2024-01-01",
+   "e": "2024-01-01",
+   "l": "Wellington waterfront, New Zealand",
+   "d": "New Year fireworks from the waterfront.",
+   "c": "other",
+   "tag": "#event"
+  },
+  {
+   "t": "Hollow Pines",
+   "s": "2024-02-24",
+   "e": "2024-02-24",
+   "l": "Town Hall, Wellington, New Zealand",
+   "d": "Hollow Pines\n1. Pinecone Parade\n2. Hollow\n3. Sawdust\n4. Northern Lights Motel\n5. Campfire Radio\nEncore:\n6. Evergreen Blues",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Northwind Labs",
+   "s": "2024-04-15",
+   "e": "2027-03-31",
+   "l": "Wellington, New Zealand",
+   "d": "Current job.",
+   "c": "stage",
+   "tag": "#work",
+   "col": "#f4a261"
+  },
+  {
+   "t": "Sydney trip: Velvet Static",
+   "s": "2024-10-18",
+   "e": "2024-10-21",
+   "l": "Sydney, Australia",
+   "d": "Trip to Sydney for the Velvet Static concert on 19 October.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "Velvet Static",
+   "s": "2024-10-19",
+   "e": "2024-10-19",
+   "l": "Qudos Hall, Sydney, Australia",
+   "d": "Playlist: https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M\n\nVelvet Static\n1. Signal Fade\n2. Ghost Frequency\n3. Honey Wire\n4. Tidal\n5. Slow Motion Riot\n6. Afterglow\n7. Satellite Girl\nEncore:\n8. Hum",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Christmas at Lake Tekapo 2024-25",
+   "s": "2024-12-22",
+   "e": "2025-01-04",
+   "l": "Lake Tekapo, New Zealand",
+   "d": "Christmas and New Year at the lake. Dates are when we actually travelled.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "Sunday Drivers",
+   "s": "2025-02-14",
+   "e": "2025-02-14",
+   "l": "Meow, Wellington, New Zealand",
+   "d": "Setlist to be determined.",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Japan: Tokyo and Kyoto",
+   "s": "2025-04-04",
+   "e": "2025-04-19",
+   "l": "Tokyo and Kyoto, Japan",
+   "d": "4 Apr: Wellington to Tokyo.\n5-10 Apr: Tokyo (Shibuya, Asakusa, day trip to Nikko).\n12 Apr: a gig in Tokyo, see the event below.\n13-18 Apr: Kyoto and Nara.\n19 Apr: home.",
+   "c": "trip",
+   "tag": "#trip",
+   "col": "#0ea5e9"
+  },
+  {
+   "t": "DJ Cobalt",
+   "s": "2025-04-12",
+   "e": "2025-04-12",
+   "l": "Club Meridian, Tokyo, Japan",
+   "d": "DJ set. No setlist found.",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "The Paper Lanterns",
+   "s": "2025-09-27",
+   "e": "2025-09-27",
+   "l": "Michael Fowler Centre, Wellington, New Zealand",
+   "d": "The Paper Lanterns\n1. Wake Me at the Weir\n2. Midnight Ferry\n3. Cardboard Moon\n4. Harbour Lights\n5. Paper Skies\n6. Tin Roof Rain\nEncore:\n7. Last Train Home",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Neon Harbour",
+   "s": "2026-02-21",
+   "e": "2026-02-21",
+   "l": "Waitangi Park, Wellington, New Zealand",
+   "d": "Festival headliner. Setlist to be determined.",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Velvet Static",
+   "s": "2026-06-13",
+   "e": "2026-06-13",
+   "l": "TSB Arena, Wellington, New Zealand",
+   "d": "Velvet Static\n1. Ghost Frequency\n2. Signal Fade\n3. Tidal\n4. Honey Wire\n5. Afterglow\nEncore:\n6. Slow Motion Riot\n7. Hum",
+   "c": "concert",
+   "tag": "#concert"
+  },
+  {
+   "t": "Echo Valley",
+   "s": "2026-11-07",
+   "e": "2026-11-07",
+   "l": "Opera House, Wellington, New Zealand",
+   "d": "Echo Valley\n1. Valley Floor\n2. Mountain Radio\n3. Cold Creek\n4. Hello Elevation\n5. The Ridge\n6. Snowline\nEncore:\n7. Echoes",
+   "c": "concert",
+   "tag": "#concert"
+  }
+ ]
+}
