@@ -9,8 +9,7 @@ GitHub Pages hosts a web page straight from a repository, for free. You don't ne
 3. **Upload the files.** In the new repository, choose **Add file, then Upload files**. Drag in everything from this project (the files and folders, including `index.html`, `README.md`, `LICENSE`, `sample`, `tools` and `docs`). Add a short message such as "First version" and press **Commit changes**.
 4. **Turn on Pages.** Go to **Settings, then Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**. Choose branch **main** and folder **/ (root)**, then **Save**.
 5. **Wait a minute or two**, then refresh the Pages settings. Your address appears at the top:
-   `https://YOUR-USERNAME.github.io/life-in-weeks/`
-6. **Add the address to your README.** Edit `README.md` (the pencil icon) and replace `YOUR-USERNAME` with your own username.
+   `https://brianfstephens.github.io/life-in-weeks/`
 
 ## Uploading a new version
 
@@ -32,7 +31,7 @@ Releases give a version number you can point to. On the repository's main page c
 If you're comfortable with a terminal:
 
 ```
-git clone https://github.com/YOUR-USERNAME/life-in-weeks.git
+git clone https://github.com/brianfstephens/life-in-weeks.git
 cd life-in-weeks
 # edit files, then:
 git add -A
@@ -44,10 +43,18 @@ Set your commit name and email so your real address isn't recorded:
 
 ```
 git config user.name "Your Name"
-git config user.email "YOUR-ID+YOUR-USERNAME@users.noreply.github.com"
+git config user.email "YOUR-ID+brianfstephens@users.noreply.github.com"
 ```
 
 (Your exact no-reply address is shown under **Settings, then Emails**.)
+
+## Link previews on social media
+
+When you paste your page's address into Facebook, LinkedIn or a messaging app, the preview card (title, description and picture) comes from tags in `index.html` and the image `docs/og-image.png`. Both are already set up for `https://brianfstephens.github.io/life-in-weeks/`.
+
+- Social sites remember old previews. If you change the image or the wording and the old card still shows, ask the site to refresh it with Facebook's **Sharing Debugger** or LinkedIn's **Post Inspector** (search for either name).
+- On the repository itself, **Settings, then General, then Social preview** lets you upload the same image, so links to the GitHub repository get a picture too.
+- Pages you download from the app (your own diary) deliberately **don't** carry these tags, so they don't borrow the demo's preview.
 
 ## Your own diary versus the sample
 
